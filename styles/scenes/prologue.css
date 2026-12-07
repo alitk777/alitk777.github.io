@@ -1,0 +1,306 @@
+/* ================= act I — prologue: the whole system at once ================= */
+.cv-stage {
+  position: relative;
+}
+.cine .cv-stage {
+  height: 100svh;
+}
+.cine .cv-stage > .cv-sc {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+}
+
+.cv-pro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 64px);
+  max-width: var(--max);
+  margin: 0 auto;
+  padding-bottom: 96px;
+}
+.cine .cv-pro {
+  max-width: none;
+  padding-inline: max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad)));
+}
+.cv-pro-text {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+.cv-pro-name {
+  margin: 0 0 22px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(54px, 7.6vw, 126px);
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+}
+.cv-pro-first,
+.cv-pro-last {
+  display: block;
+}
+.cv-pro-last {
+  font-size: 1.04em;
+  line-height: 0.95;
+  padding-left: 0.04em;
+}
+.cv-pro-role {
+  margin: 0 0 18px;
+  min-height: 1.4em;
+  font-family: var(--font-mono);
+  font-size: clamp(15px, 1.35vw, 19px);
+  font-weight: 500;
+  color: var(--ink);
+}
+.cv-pro-role::before {
+  content: "> ";
+  color: var(--ui);
+}
+.cine .cv-pro-role .cv-caret {
+  background: var(--ui);
+}
+.cv-pro-role .cv-caret {
+  display: none;
+}
+.cine .cv-pro-role .cv-caret {
+  display: inline-block;
+}
+.cv-pro-tag {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.3vw, 34px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+.cv-pro-lead {
+  margin: 0;
+  max-width: 50ch;
+  color: var(--ink-2);
+  font-size: clamp(15px, 1.15vw, 17px);
+}
+.cv-pro-map {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+  width: min(100%, 44vw, 76svh);
+  aspect-ratio: 1;
+}
+
+/* cue: low and faded */
+.cv-cue {
+  position: absolute;
+  left: 0;
+  bottom: -84px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--ink-3);
+  filter: opacity(0.75);
+  transition: filter 0.3s;
+}
+.cv-cue:hover {
+  filter: opacity(1);
+}
+.cv-cue-play {
+  color: var(--core);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.cv-cue-mouse {
+  width: 18px;
+  height: 28px;
+  border: 1.5px solid var(--ink-3);
+  border-radius: 10px;
+  position: relative;
+}
+.cv-cue-mouse i {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  width: 2px;
+  height: 6px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: var(--ink-2);
+  animation: cvWheel 1.8s var(--ease-io) infinite;
+}
+@keyframes cvWheel {
+  60% {
+    translate: 0 7px;
+    opacity: 0;
+  }
+  61% {
+    translate: 0 0;
+    opacity: 0;
+  }
+}
+.cv:not(.cine) .cv-cue {
+  display: none;
+}
+
+/* ---------- the living core (shared with the finale) ---------- */
+.cv-orb {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.cv-orb-orbit {
+  fill: none;
+  stroke: var(--line-2);
+  stroke-width: 1;
+  stroke-dasharray: 2 6;
+}
+.cv-orb-orbit.dotted {
+  stroke-dasharray: 1 9;
+  stroke-linecap: round;
+  stroke-width: 1.6;
+}
+.cv-orb-ringA,
+.cv-orb-ringB,
+.cv-orb-spin {
+  transform-box: view-box;
+  transform-origin: 300px 300px;
+  animation: cvOrbit 70s linear infinite;
+}
+.cv-orb-ringB {
+  animation-duration: 110s;
+  animation-direction: reverse;
+}
+.cv-orb-spin.b {
+  animation-duration: 120s;
+  animation-direction: reverse;
+}
+.cv-orb-up {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cvOrbit 70s linear infinite reverse;
+}
+.cv-orb-up.b {
+  animation-duration: 120s;
+  animation-direction: normal;
+}
+@keyframes cvOrbit {
+  to {
+    rotate: 360deg;
+  }
+}
+.cv-orb-sat {
+  fill: var(--c);
+}
+.cv-orb-trace {
+  fill: none;
+  stroke: var(--c);
+  stroke-opacity: 0.22;
+  stroke-width: 1.4;
+}
+.cv-orb-wire .cv-run {
+  stroke-width: 3.2;
+}
+.cv-orb-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cvBreathe 5.5s var(--ease-io) infinite;
+}
+@keyframes cvBreathe {
+  50% {
+    scale: 1.08;
+    opacity: 0.75;
+  }
+}
+.cv-orb-ping {
+  fill: none;
+  stroke: var(--core-2);
+  stroke-width: 1.2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cvHalo 4s var(--ease-out) infinite;
+}
+.cv-orb-ping.p2 {
+  animation-delay: -2s;
+}
+@keyframes cvHalo {
+  from {
+    scale: 1;
+    opacity: 0.7;
+  }
+  to {
+    scale: 1.55;
+    opacity: 0;
+  }
+}
+.cv-orb-plasma {
+  transform-box: view-box;
+  transform-origin: 300px 300px;
+  animation: cvOrbit 9s linear infinite;
+}
+.cv-orb-plasma.p2 {
+  animation-duration: 13s;
+  animation-direction: reverse;
+}
+.cv-orb-rim {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 1.2;
+}
+.cv-orb-spec {
+  fill: rgba(255, 255, 255, 0.55);
+}
+.cv-orb-part rect {
+  fill: var(--card);
+  stroke: var(--line-2);
+  stroke-width: 1;
+  filter: drop-shadow(0 6px 12px rgba(19, 21, 31, 0.08));
+  transition: stroke 0.3s, fill 0.3s;
+}
+.cv-orb-part.hit rect {
+  stroke: var(--c);
+  fill: var(--card-hi);
+}
+.cv-orb-part text {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  fill: var(--ink);
+  letter-spacing: -0.01em;
+}
+.cv-orb-glyph path {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 900px) {
+  .cv-pro {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 8px;
+    padding-bottom: 72px;
+  }
+  .cv-pro-map {
+    order: -1;
+    width: min(78vw, 40svh);
+  }
+  .cv-cue {
+    position: static;
+    margin-top: 22px;
+  }
+  .cv-pro-lead {
+    display: none;
+  }
+}
+@media (max-height: 760px) and (min-width: 901px) {
+  .cv-pro-lead {
+    display: none;
+  }
+  .cv-cue {
+    bottom: -56px;
+  }
+}

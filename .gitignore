@@ -1,0 +1,17 @@
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+*.log
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json
+.env*.local
+
+.claude/
+.cursor/
+CLAUDE.md
+AGENTS.md
+graphify-out/

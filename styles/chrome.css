@@ -1,0 +1,629 @@
+/* ================= quiet chrome: never sits on content ================= */
+
+/* ---------- top bar ---------- */
+.cv-top {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 40;
+  height: var(--top-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--pad);
+  transition: background 0.4s, box-shadow 0.4s, backdrop-filter 0.4s;
+}
+.cv-top.solid {
+  background: var(--glass);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 1px 0 var(--line);
+}
+.cv-top-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+.cv-mono-mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  position: relative;
+  overflow: hidden;
+}
+.cv-mono-mark::after {
+  content: "";
+  position: absolute;
+  inset: auto 6px 6px auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ui);
+  box-shadow: 0 0 10px var(--ui);
+}
+.cv-top-name {
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
+}
+.cv-top-name b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.cv-top-act {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.cv-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--glass-2);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+  transition: border-color 0.25s, color 0.25s, background 0.25s;
+}
+.cv-top-btn:hover {
+  border-color: var(--core);
+  color: var(--ink);
+  background: var(--card);
+}
+.cv-top-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cv-top-k {
+  gap: 3px;
+  padding: 0 9px;
+}
+.cv-top-k kbd {
+  min-width: 18px;
+  height: 18px;
+  font-size: 10px;
+  border-bottom-width: 1px;
+}
+
+/* ---------- theme toggle: the sun sets into a crescent ---------- */
+.cv-top-theme {
+  width: 36px;
+  padding: 0;
+  justify-content: center;
+}
+.cv-top-btn .cv-theme-ic {
+  width: 18px;
+  height: 18px;
+  overflow: visible;
+}
+.cv-theme-ic .body {
+  fill: currentColor;
+  stroke: none;
+  transform-origin: 12px 12px;
+  transition: transform 0.6s var(--ease-out);
+}
+.cv-theme-ic .cut {
+  transform: translate(11px, -11px);
+  transition: transform 0.6s var(--ease-out);
+}
+.cv-theme-ic .rays {
+  transform-origin: 12px 12px;
+  transition: transform 0.6s var(--ease-out), opacity 0.4s;
+}
+html[data-theme="dark"] .cv-theme-ic .body {
+  transform: scale(1.55);
+}
+html[data-theme="dark"] .cv-theme-ic .cut {
+  transform: translate(3.6px, -3.4px);
+}
+html[data-theme="dark"] .cv-theme-ic .rays {
+  transform: rotate(-90deg) scale(0.4);
+  opacity: 0;
+}
+
+/* the flip itself: the new theme spreads as a circle from the toggle (lib/theme.ts drives the clip) */
+.cv-theming,
+.cv-theming *,
+.cv-theming *::before,
+.cv-theming *::after {
+  transition: none !important;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+/* ---------- chapter rail ---------- */
+.cv-rail {
+  position: fixed;
+  right: 22px;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cv-rail a {
+  position: relative;
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+/* invisible hit area: the label wakes up when the pointer comes near */
+.cv-rail a::before {
+  content: "";
+  position: absolute;
+  inset: -2px -10px -2px -64px;
+}
+.cv-rail a::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--dot);
+  transition: width 0.35s var(--ease-out), height 0.35s var(--ease-out), background 0.3s, box-shadow 0.3s;
+}
+.cv-rail a.on::after {
+  width: 9px;
+  height: 9px;
+  background: var(--core);
+  box-shadow: 0 0 0 4px var(--core-soft);
+}
+.cv-rail a span {
+  position: absolute;
+  right: 30px;
+  top: 50%;
+  translate: 6px -50%;
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, translate 0.3s var(--ease-out);
+}
+.cv-rail a:hover span,
+.cv-rail a:focus-visible span {
+  opacity: 1;
+  translate: 0 -50%;
+}
+.cv-rail:hover a:not(:hover) span {
+  opacity: 0;
+}
+
+/* ---------- autoplay control: one button that opens next to itself ---------- */
+.cv-ply {
+  position: fixed;
+  right: 18px;
+  top: calc(50% + 150px);
+  z-index: 36;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 10px;
+  /* the closed panel must never swallow clicks meant for the content underneath */
+  pointer-events: none;
+}
+.cv-ply-main {
+  pointer-events: auto;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 1px solid var(--line-2);
+  box-shadow: var(--shadow-1);
+  transition: transform 0.3s var(--ease-out), border-color 0.3s;
+}
+.cv-ply-main:hover {
+  transform: scale(1.08);
+  border-color: var(--core);
+}
+.cv-ply-main svg {
+  width: 13px;
+  height: 13px;
+  fill: var(--ink);
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cv-ply-main .i-pause {
+  display: none;
+  fill: none;
+}
+.cv-ply[data-st="play"] .i-play {
+  display: none;
+}
+.cv-ply[data-st="play"] .i-pause {
+  display: block;
+}
+.cv-ply-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+}
+.cv-ply[data-st="play"] .cv-ply-ring {
+  border-color: var(--core) transparent transparent transparent;
+  animation: cvSpin 1.6s linear infinite;
+}
+.cv-ply.hint .cv-ply-ring {
+  border-color: var(--core-2);
+  animation: cvPing 1.8s var(--ease-out) infinite;
+}
+@keyframes cvSpin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes cvPing {
+  from {
+    scale: 1;
+    opacity: 0.9;
+  }
+  to {
+    scale: 1.9;
+    opacity: 0;
+  }
+}
+.cv-ply-panel {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--glass-3);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-1);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  translate: 10px 0;
+  pointer-events: none;
+  transition: opacity 0.25s, translate 0.35s var(--ease-out);
+}
+.cv-ply.open .cv-ply-panel {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+}
+.cv-ply-panel button {
+  height: 28px;
+  min-width: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-2);
+  transition: background 0.2s, color 0.2s;
+}
+.cv-ply-panel button:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+.cv-ply-panel button.on,
+.cv-ply-snd[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.cv-ply-tg .t-pause,
+.cv-ply[data-st="play"] .cv-ply-tg .t-play {
+  display: none;
+}
+.cv-ply[data-st="play"] .cv-ply-tg .t-pause {
+  display: inline;
+}
+.cv-ply-spd {
+  display: inline-flex;
+  gap: 2px;
+  padding: 0 4px;
+  border-inline: 1px solid var(--line);
+}
+.cv-ply-snd svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cv-ply-snd[aria-pressed="false"] .w {
+  opacity: 0.25;
+}
+.cv-ply-st {
+  max-width: 160px;
+  padding: 0 8px 0 4px;
+  font-size: 11.5px;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cv-ply-st:empty {
+  display: none;
+}
+
+/* ---------- veil (long jumps) ---------- */
+.cv-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  visibility: hidden;
+  pointer-events: none;
+  overflow: hidden;
+}
+.cv-veil.on {
+  pointer-events: auto;
+}
+.cv-veil > i {
+  position: absolute;
+  width: var(--s, 60vmax);
+  height: var(--s, 60vmax);
+  margin: calc(var(--s, 60vmax) / -2) 0 0 calc(var(--s, 60vmax) / -2);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--veil-a) 0 34%, var(--veil-b) 52%, var(--veil-c) 70%);
+  opacity: 0;
+}
+.cv-veil-base {
+  position: absolute;
+  inset: 0;
+  background: var(--card);
+  opacity: 0;
+}
+.cv-veil-title {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 6px;
+  opacity: 0;
+  visibility: hidden;
+}
+.cv-veil-title span {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.cv-veil-title b {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4vw, 54px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- atmosphere ---------- */
+.cv-atmo {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.cv-aurora i {
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 50%;
+  opacity: 0.5;
+  background: radial-gradient(circle, var(--a) 0, transparent 62%);
+  animation: cvDrift 34s var(--ease-io) infinite alternate;
+}
+.cv-aurora i:nth-child(1) {
+  --a: var(--aur-1);
+  left: -18vmax;
+  top: -20vmax;
+}
+.cv-aurora i:nth-child(2) {
+  --a: var(--aur-2);
+  right: -22vmax;
+  top: 30vh;
+  animation-duration: 41s;
+  animation-delay: -12s;
+}
+.cv-aurora i:nth-child(3) {
+  --a: var(--aur-3);
+  left: 20vw;
+  bottom: -30vmax;
+  animation-duration: 47s;
+  animation-delay: -20s;
+}
+@keyframes cvDrift {
+  to {
+    translate: 12vmax 8vmax;
+    scale: 1.15;
+  }
+}
+.cv-grain {
+  position: absolute;
+  inset: 0;
+  opacity: var(--grain-op);
+  mix-blend-mode: var(--grain-blend);
+  filter: var(--grain-fx);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.cv-glow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 520px;
+  height: 520px;
+  margin: -260px 0 0 -260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.cv-booted .cv-glow.on {
+  opacity: 1;
+}
+.cv-progress {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  z-index: 41;
+}
+.cv-progress i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--ui), var(--core), var(--data));
+}
+
+/* ---------- command palette ---------- */
+.cv-pal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  padding-top: 14vh;
+  background: var(--scrim);
+  backdrop-filter: blur(6px);
+  animation: cvFade 0.2s ease-out;
+}
+.cv-pal-box {
+  width: min(560px, calc(100vw - 32px));
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-2);
+  overflow: hidden;
+  animation: cvRise 0.28s var(--ease-out);
+}
+.cv-pal-in {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+}
+.cv-pal-in > span {
+  color: var(--core);
+  font-size: 20px;
+}
+.cv-pal-in input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--ink);
+}
+.cv-pal-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  max-height: min(56vh, 460px);
+  overflow: auto;
+}
+.cv-pal-g {
+  margin: 10px 10px 4px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.cv-pal-list button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  text-align: left;
+  font-size: 14.5px;
+}
+.cv-pal-list button.on {
+  background: var(--core-soft);
+  color: var(--core);
+}
+.cv-pal-empty {
+  padding: 16px;
+  color: var(--ink-3);
+}
+@keyframes cvFade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes cvRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+
+@media (max-width: 900px) {
+  .cv-rail {
+    display: none;
+  }
+  .cv-ply {
+    top: auto;
+    bottom: 18px;
+    right: 14px;
+  }
+  .cv-ply-main {
+    width: 40px;
+    height: 40px;
+  }
+  .cv-ply-st {
+    display: none;
+  }
+  .cv-top-name {
+    display: none;
+  }
+}
+@media (hover: none) {
+  .cv-glow {
+    display: none;
+  }
+}
+
+/* autoplay controls only exist in the cinematic mode */
+html:not(.cv-cine) .cv-ply {
+  display: none;
+}

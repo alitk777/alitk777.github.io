@@ -1,0 +1,241 @@
+/* ================= career — dolly through the tunnel ================= */
+.cv-pa {
+  max-width: var(--max);
+  margin: 0 auto;
+}
+.cv-pa-cards {
+  position: relative;
+  display: grid;
+  gap: 18px;
+  margin-top: 30px;
+  padding-left: 28px;
+  border-left: 2px solid var(--line-2);
+}
+.cv-pa-stars,
+.cv-pa-years {
+  display: none;
+}
+.cv-pa-card {
+  position: relative;
+  padding: 24px 26px;
+  border-radius: var(--r-lg);
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-1);
+}
+.cv-pa-when {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+  text-transform: uppercase;
+}
+.cv-pa-live {
+  font-style: normal;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--svc-soft);
+  color: var(--svc-ink);
+  font-weight: 600;
+}
+.cv-pa-live::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--svc);
+  animation: cvBlink 1.4s steps(1) infinite;
+}
+.cv-pa-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.1vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+.cv-pa-co {
+  margin: 4px 0 0;
+  font-weight: 600;
+  color: var(--core);
+}
+.cv-pa-co span {
+  font-weight: 400;
+  color: var(--ink-3);
+}
+.cv-pa-place {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+.cv-pa-hl {
+  margin: 12px 0 8px;
+  font-weight: 500;
+}
+.cv-pa-card ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--ink-2);
+  font-size: 14.5px;
+  display: grid;
+  gap: 4px;
+}
+.cv-pa-card li::marker {
+  color: var(--ui);
+}
+.cv-pa-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 0;
+}
+.cv-pa-stack span {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+
+/* cinematic */
+.cine .cv-pa {
+  height: 100svh;
+  min-height: 0;
+  max-width: none;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.cine .cv-pa-head {
+  width: min(var(--max), 100%);
+  margin: 0 auto;
+  position: relative;
+  z-index: 3;
+}
+.cine .cv-pa-tunnel {
+  position: absolute;
+  inset: 0;
+  perspective: 1100px;
+  perspective-origin: 50% 55%;
+}
+.cine .cv-pa-cards {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: block;
+  transform-style: preserve-3d;
+}
+.cine .cv-pa-card {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: min(640px, 84vw);
+  translate: -50% -50%;
+  opacity: 0;
+  will-change: transform, opacity;
+  box-shadow: var(--shadow-2);
+}
+.cine .cv-pa-stars {
+  display: block;
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.cv-pa-stars i {
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--core-2);
+  animation: cvWarp 6s linear infinite;
+  animation-delay: var(--dl);
+}
+.cv-pa-stars i:nth-child(3n) {
+  background: var(--ui);
+}
+.cv-pa-stars i:nth-child(4n) {
+  background: var(--svc);
+}
+@keyframes cvWarp {
+  0% {
+    transform: translate3d(calc(var(--x) * 1.1vw), calc(var(--y) * 1.1vh), -1600px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(calc(var(--x) * 1.1vw), calc(var(--y) * 1.1vh), 700px);
+    opacity: 0;
+  }
+}
+.cine .cv-pa-years {
+  display: grid;
+  position: absolute;
+  right: max(64px, calc((100vw - var(--max)) / 2 + 40px));
+  top: 50%;
+  translate: 0 -30%;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 10px;
+  z-index: 3;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-align: right;
+}
+.cv-pa-years li {
+  color: var(--ink-3);
+  opacity: 0.55;
+  transition: color 0.3s, opacity 0.3s, translate 0.4s var(--ease-out);
+}
+.cv-pa-years li.on {
+  color: var(--core);
+  opacity: 1;
+  translate: -6px 0;
+  font-weight: 600;
+}
+
+@media (max-width: 1100px) {
+  .cine .cv-pa-years {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .cv-pa-cards {
+    padding-left: 16px;
+  }
+  .cine .cv-pa-card {
+    padding: 16px 18px;
+    top: 61%;
+  }
+  .cine .cv-pa-stack,
+  .cine .cv-pa-place {
+    display: none;
+  }
+  .cine .cv-pa-card h3 {
+    font-size: 20px;
+  }
+  .cine .cv-pa-card ul {
+    font-size: 13.5px;
+  }
+  .cine .cv-pa-card ul li:nth-child(n + 3) {
+    display: none;
+  }
+}
+@media (max-height: 760px) {
+  .cine .cv-pa-card ul li:nth-child(n + 3) {
+    display: none;
+  }
+}

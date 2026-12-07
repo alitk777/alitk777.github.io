@@ -1,0 +1,134 @@
+/* One family: palette, type, motion. Colours are flows — ui (ember), svc (teal), data/AI (violet), core (indigo). */
+:root {
+  --paper: #f3efe6;
+  --paper-2: #ebe5d8;
+  --paper-3: #e2dacb;
+  --card: #fbf9f4;
+  --ink: #13151f;
+  --ink-2: #444858;
+  --ink-3: #62657a;
+  --line: rgba(19, 21, 31, 0.11);
+  --line-2: rgba(19, 21, 31, 0.2);
+
+  --core: #3b37f0;
+  --core-2: #6e6bff;
+  --core-soft: rgba(59, 55, 240, 0.1);
+  --ui: #f25c2a;
+  --ui-soft: rgba(242, 92, 42, 0.12);
+  --svc: #0c9a94;
+  --svc-soft: rgba(12, 154, 148, 0.12);
+  --data: #8552f2;
+  --data-soft: rgba(133, 82, 242, 0.12);
+  /* flow colours deep enough for small text on paper (WCAG AA); the dark theme lifts them back */
+  --ui-ink: #b23a12;
+  --svc-ink: #066b66;
+  --data-ink: #6235d6;
+  --core-ink: #3b37f0;
+
+  --shadow-1: 0 1px 2px rgba(19, 21, 31, 0.06), 0 8px 24px -12px rgba(19, 21, 31, 0.18);
+  --shadow-2: 0 2px 4px rgba(19, 21, 31, 0.05), 0 30px 60px -28px rgba(19, 21, 31, 0.35);
+
+  /* surfaces the chrome floats on; each theme answers them in its own light */
+  --glass: rgba(243, 239, 230, 0.72);
+  --glass-2: rgba(251, 249, 244, 0.6);
+  --glass-3: rgba(251, 249, 244, 0.92);
+  --card-hi: #ffffff;
+  --dot: rgba(19, 21, 31, 0.24);
+  --scrim: rgba(19, 21, 31, 0.28);
+  --stroke: rgba(19, 21, 31, 0.32);
+  --veil-a: rgba(251, 249, 244, 1);
+  --veil-b: rgba(243, 239, 230, 0.9);
+  --veil-c: rgba(243, 239, 230, 0);
+  --aur-1: rgba(110, 107, 255, 0.16);
+  --aur-2: rgba(242, 92, 42, 0.1);
+  --aur-3: rgba(12, 154, 148, 0.1);
+  --glow: rgba(110, 107, 255, 0.1);
+  --grain-op: 0.055;
+  --grain-blend: multiply;
+  --grain-fx: none;
+  --sheet: #eef0fb;
+  --sheet-line: rgba(59, 55, 240, 0.08);
+  --sheet-line-2: rgba(59, 55, 240, 0.04);
+  --sheet-edge: rgba(59, 55, 240, 0.16);
+  --mk-dark: #14151c;
+  --mk-edge: #14151c;
+  color-scheme: light;
+
+  --pad: clamp(20px, 5vw, 76px);
+  --max: 1280px;
+  --top-h: 64px;
+  --r-lg: 22px;
+  --r-md: 14px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --font-display: var(--f-display), "Space Grotesk", system-ui, sans-serif;
+  --font-body: var(--f-body), "Inter", system-ui, sans-serif;
+  --font-mono: var(--f-mono), "JetBrains Mono", ui-monospace, monospace;
+  --font-type: var(--f-type), "Courier Prime", "Courier New", monospace;
+  --font-serif: var(--f-serif), "Instrument Serif", Georgia, serif;
+}
+
+/* Night: the same drafting room after dark. Paper turns to midnight, ink turns to chalk, and every flow
+   colour is lifted so it still reads as the same flow. Screen only: the printed résumé is always paper. */
+@media screen {
+  html[data-theme="dark"] {
+    --paper: #0e1018;
+    --paper-2: #151824;
+    --paper-3: #1e2232;
+    --card: #141722;
+    --card-hi: #1c2030;
+    --ink: #eeeae0;
+    --ink-2: #b7bac9;
+    --ink-3: #868a9e;
+    --line: rgba(238, 234, 224, 0.1);
+    --line-2: rgba(238, 234, 224, 0.2);
+
+    --core: #7d7aff;
+    --core-2: #a3a0ff;
+    --core-soft: rgba(125, 122, 255, 0.16);
+    --ui: #ff7a4d;
+    --ui-soft: rgba(255, 122, 77, 0.16);
+    --svc: #26c6bc;
+    --svc-soft: rgba(38, 198, 188, 0.15);
+    --data: #a983ff;
+    --data-soft: rgba(169, 131, 255, 0.16);
+    --ui-ink: #ff8a62;
+    --svc-ink: #3ad3c9;
+    --data-ink: #b796ff;
+    --core-ink: #9592ff;
+
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 28px -12px rgba(0, 0, 0, 0.6);
+    --shadow-2: 0 2px 4px rgba(0, 0, 0, 0.35), 0 34px 70px -28px rgba(0, 0, 0, 0.8);
+
+    --glass: rgba(14, 16, 24, 0.72);
+    --glass-2: rgba(28, 32, 48, 0.6);
+    --glass-3: rgba(22, 25, 37, 0.94);
+    --dot: rgba(238, 234, 224, 0.28);
+    --scrim: rgba(4, 5, 10, 0.6);
+    --stroke: rgba(238, 234, 224, 0.34);
+    --veil-a: rgba(22, 25, 37, 1);
+    --veil-b: rgba(14, 16, 24, 0.92);
+    --veil-c: rgba(14, 16, 24, 0);
+    --aur-1: rgba(125, 122, 255, 0.2);
+    --aur-2: rgba(255, 122, 77, 0.1);
+    --aur-3: rgba(38, 198, 188, 0.11);
+    --glow: rgba(125, 122, 255, 0.13);
+    --grain-op: 0.07;
+    --grain-blend: screen;
+    --grain-fx: invert(1);
+    --sheet: #10143a;
+    --sheet-line: rgba(163, 160, 255, 0.13);
+    --sheet-line-2: rgba(163, 160, 255, 0.06);
+    --sheet-edge: rgba(163, 160, 255, 0.24);
+    --mk-dark: #0a0b11;
+    --mk-edge: rgba(238, 234, 224, 0.14);
+    color-scheme: dark;
+  }
+}
+
+.ui { --c: var(--ui); --cs: var(--ui-soft); --ci: var(--ui-ink); }
+.svc { --c: var(--svc); --cs: var(--svc-soft); --ci: var(--svc-ink); }
+.data { --c: var(--data); --cs: var(--data-soft); --ci: var(--data-ink); }
+.core { --c: var(--core); --cs: var(--core-soft); --ci: var(--core-ink); }

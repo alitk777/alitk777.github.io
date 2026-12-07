@@ -1,0 +1,205 @@
+/* ================= lifecycle — sideways travel on a metro line ================= */
+.cv-lc {
+  max-width: var(--max);
+  margin: 0 auto;
+}
+.cv-lc-head {
+  max-width: 760px;
+}
+.cv-lc-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 30px;
+}
+.cv-lc-line,
+.cv-lc-token {
+  display: none;
+}
+.cv-lc-st {
+  position: relative;
+  padding: 26px 24px 24px;
+  border-radius: var(--r-lg);
+  background: var(--card);
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+.cv-lc-dot {
+  display: none;
+}
+.cv-lc-glyph {
+  width: 46px;
+  height: 46px;
+  fill: none;
+  stroke: var(--core);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin-bottom: 18px;
+}
+.cv-lc-k {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-3);
+  letter-spacing: 0.12em;
+}
+.cv-lc-st h3 {
+  margin: 4px 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+.cv-lc-st p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 15.5px;
+}
+
+/* cinematic */
+.cine .cv-lc {
+  height: 100svh;
+  min-height: 0;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-inline: 0;
+}
+.cine .cv-lc-head {
+  padding-inline: max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad)));
+  max-width: none;
+}
+.cine .cv-lc-view {
+  --lc-top: 18%;
+  position: relative;
+  flex: 1;
+}
+.cine .cv-lc-track {
+  position: absolute;
+  top: var(--lc-top);
+  left: 0;
+  display: flex;
+  gap: 0;
+  margin: 0;
+  will-change: transform;
+}
+.cine .cv-lc-st {
+  width: clamp(270px, 30vw, 400px);
+  flex: none;
+  padding: 50px 34px 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  opacity: 0.32;
+  transition: opacity 0.5s var(--ease-out);
+}
+.cine .cv-lc-st.on {
+  opacity: 1;
+}
+.cine .cv-lc-dot {
+  display: block;
+  position: absolute;
+  top: 3px;
+  left: 34px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--line-2);
+  transition: border-color 0.4s, background 0.4s, box-shadow 0.4s;
+}
+.cine .cv-lc-st.on .cv-lc-dot {
+  border-color: var(--core);
+  background: var(--core);
+  box-shadow: 0 0 0 6px var(--core-soft);
+  animation: cvStation 2.4s var(--ease-out) infinite;
+}
+@keyframes cvStation {
+  50% {
+    box-shadow: 0 0 0 11px rgba(59, 55, 240, 0.04);
+  }
+}
+.cine .cv-lc-line {
+  display: block;
+  position: absolute;
+  left: 42px;
+  right: 0;
+  top: 10px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--line-2) 0 8px, transparent 8px 16px);
+  background-size: 16px 2px;
+  animation: cvDash 1.2s linear infinite;
+}
+@keyframes cvDash {
+  to {
+    background-position: 16px 0;
+  }
+}
+.cv-lc-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: var(--lc-span, 100%);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--ui), var(--core), var(--svc));
+}
+.cine .cv-lc-token {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: calc(var(--lc-top) + 3px);
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--ui);
+  box-shadow: 0 0 0 6px var(--ui-soft), 0 0 30px var(--ui);
+  z-index: 2;
+}
+.cv-lc-glyph .g-sweep {
+  stroke: var(--ui);
+}
+.cine .cv-lc-st.on .g-sweep {
+  transform-origin: 21px 21px;
+  animation: cvOrbit 2.4s linear infinite;
+}
+.cine .cv-lc-st.on .g-l1 {
+  animation: cvFloat 2.6s var(--ease-io) infinite;
+}
+.cine .cv-lc-st.on .g-l3 {
+  animation: cvFloat 2.6s var(--ease-io) infinite reverse;
+}
+.cine .cv-lc-st.on .g-blink {
+  animation: cvBlink 1s steps(1) infinite;
+  stroke: var(--ui);
+}
+.cine .cv-lc-st.on .g-bob {
+  animation: cvFloat 1.8s var(--ease-io) infinite;
+}
+.cine .cv-lc-st.on .g-spin {
+  transform-origin: 24px 24px;
+  animation: cvOrbit 5s linear infinite;
+}
+@keyframes cvFloat {
+  50% {
+    translate: 0 -3px;
+  }
+}
+
+@media (max-width: 900px) {
+  .cv-lc-track {
+    grid-template-columns: 1fr;
+  }
+  .cine .cv-lc-view {
+    --lc-top: 10%;
+  }
+  .cine .cv-lc-st {
+    width: 78vw;
+  }
+}

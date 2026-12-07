@@ -1,0 +1,175 @@
+/* ================= act I — signal: the dive opens an iris onto the portrait ================= */
+.cv-sig {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 88px);
+  max-width: var(--max);
+  margin: 0 auto;
+}
+.cine .cv-sig {
+  max-width: none;
+  padding-inline: max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad)));
+  z-index: 3;
+  pointer-events: none;
+}
+.cine .cv-sig.live {
+  pointer-events: auto;
+}
+.cv-sig-visual {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 34vw, 56svh);
+  aspect-ratio: 1;
+}
+.cv-iris {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--paper-2);
+  box-shadow: 0 30px 80px -30px rgba(42, 39, 201, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+  z-index: 2;
+}
+/* the photo is a small 400 px source: nothing moves over it and no filter sharpens its JPEG noise */
+.cv-iris img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* tint pulls the photo into the palette without hiding it */
+.cv-iris-tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(110, 107, 255, 0.18), transparent 45%, rgba(242, 92, 42, 0.12));
+  mix-blend-mode: multiply;
+}
+.cv-iris-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 38%, #fff 0, #d9d8ff 14%, #6e6bff 40%, #2a27c9 78%);
+  opacity: 0;
+}
+/* orbit stays outside the photo, never over text */
+.cv-iris-orbit {
+  position: absolute;
+  inset: -9%;
+  width: 118%;
+  height: 118%;
+  max-width: none;
+  overflow: visible;
+  z-index: 1;
+}
+.cv-iris-orbit .o1 {
+  fill: none;
+  stroke: var(--line-2);
+  stroke-dasharray: 1 5;
+  stroke-width: 0.6;
+}
+.cv-iris-orbit .cv-run {
+  stroke-width: 1.6;
+  --d: 9s;
+}
+.cv-iris-orbit .o2 {
+  fill: var(--ui);
+  transform-origin: 100px 100px;
+  animation: cvOrbit 24s linear infinite;
+}
+.cv-iris-tag {
+  position: absolute;
+  left: 50%;
+  bottom: -14%;
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: var(--shadow-1);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 3;
+}
+.cv-iris-tag i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--svc);
+  box-shadow: 0 0 0 3px var(--svc-soft);
+}
+.cv-sig-text {
+  min-width: 0;
+}
+.cv-sig-lines p {
+  margin: 0 0 14px;
+  max-width: 58ch;
+  color: var(--ink-2);
+  font-size: clamp(15.5px, 1.2vw, 18px);
+}
+.cv-sig-lines p:first-child {
+  color: var(--ink);
+}
+.cv-sig-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 26px 0 0;
+}
+.cv-sig-facts div {
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.cv-sig-facts dt {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.2vw, 32px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--core);
+  white-space: nowrap;
+}
+.cv-sig-facts dd {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--ink-3);
+  line-height: 1.35;
+}
+
+@media (max-width: 900px) {
+  .cv-sig {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 34px;
+  }
+  .cv-sig-visual {
+    width: min(52vw, 28svh);
+  }
+  .cv-sig-lines p:nth-child(n + 2) {
+    display: none;
+  }
+  .cv-sig-facts {
+    gap: 8px;
+  }
+  .cv-sig-facts div {
+    padding: 10px;
+  }
+  .cv-sig-facts dt {
+    font-size: 18px;
+  }
+  .cv-sig-facts dd {
+    font-size: 11.5px;
+  }
+}
+@media (max-height: 760px) and (min-width: 901px) {
+  .cv-sig-lines p:nth-child(3) {
+    display: none;
+  }
+  .cv-sig-facts {
+    margin-top: 14px;
+  }
+}

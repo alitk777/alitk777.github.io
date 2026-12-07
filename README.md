@@ -1,0 +1,21 @@
+# Alireza Tavakoli
+
+Cinematic online CV: software engineer, software architect, full-stack developer.
+
+The published site is the original eleven-chapter version (the main CV). It is a static export of Next.js and is served at [https://alitk777.github.io](https://alitk777.github.io).
+
+```bash
+nvm use && npm install
+npm run dev      # http://localhost:3000
+npm run build    # static export → out/
+```
+
+Set `NEXT_PUBLIC_SITE_URL=https://alitk777.github.io` when building for production so social previews use absolute image URLs. See `.env.example`.
+
+Every word on the page lives in `content/profile.ts`. Contact buttons appear only after `profile.contact` is filled in.
+
+## Publish
+
+Pushes to `main` build the site and deploy it with GitHub Actions (`.github/workflows/pages.yml`).
+
+One-time setup in the repository settings: **Settings → Pages → Build and deployment → Source: GitHub Actions**.

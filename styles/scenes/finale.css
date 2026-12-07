@@ -1,0 +1,129 @@
+/* ================= finale — the core returns ================= */
+.cv-fin {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  max-width: var(--max);
+  margin: 0 auto;
+}
+.cv-fin-text {
+  min-width: 0;
+  position: relative;
+  z-index: 2;
+}
+.cv-fin-h {
+  font-size: clamp(40px, 5.2vw, 82px);
+}
+.cv-fin-links {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  max-width: 460px;
+}
+.cv-fin-links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  transition: border-color 0.25s, transform 0.25s var(--ease-out);
+}
+.cv-fin-links a:hover {
+  border-color: var(--core);
+  transform: translateX(4px);
+}
+.cv-fin-links span {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.cv-fin-links b {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cv-fin-act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+.cv-fin-orb {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 48vw, 84svh);
+  aspect-ratio: 1;
+}
+.cv-orb-fin .cv-orb-node rect {
+  fill: var(--card);
+  stroke: var(--line-2);
+}
+.cv-orb-fin .cv-orb-node rect.role {
+  fill: var(--ink);
+  stroke: var(--ink);
+}
+.cv-orb-fin .cv-orb-node text {
+  font-family: var(--font-body);
+  fill: var(--ink);
+}
+.cv-orb-fin text.role {
+  fill: var(--paper);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+}
+.cv-orb-fin text.int {
+  font-size: 12px;
+  font-weight: 500;
+}
+.cv-orb-fin .dot {
+  fill: var(--c);
+}
+.cv-orb-fin .cv-run.ring {
+  stroke-width: 2.6;
+}
+
+.cv-foot {
+  padding: 40px var(--pad) 48px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.cv-foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  margin-bottom: 14px;
+}
+.cv-foot a {
+  text-decoration: none;
+  color: var(--ink-2);
+}
+.cv-foot a:hover {
+  color: var(--core);
+}
+.cv-foot p {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .cv-fin {
+    grid-template-columns: 1fr;
+  }
+  .cv-fin-orb {
+    order: -1;
+    width: min(92vw, 52svh);
+  }
+}

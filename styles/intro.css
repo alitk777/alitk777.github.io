@@ -1,0 +1,77 @@
+/* ---------- boot curtain ---------- */
+.cv-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  /* no-JS fallback: clears itself */
+  animation: cvIntroAuto 0.6s ease-in 4.2s forwards;
+}
+html.cv-js .cv-intro {
+  animation: none;
+}
+html.cv-intro-off .cv-intro {
+  display: none;
+}
+@keyframes cvIntroAuto {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.cv-intro-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background: #12131b;
+}
+.cv-intro-top {
+  top: 0;
+}
+.cv-intro-bot {
+  bottom: 0;
+}
+.cv-intro-term {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: min(520px, calc(100vw - 48px));
+  font-family: var(--font-mono);
+  font-size: clamp(13px, 1.3vw, 15px);
+  color: #d9dbe6;
+}
+.cv-intro-line {
+  margin: 0 0 6px;
+  white-space: nowrap;
+}
+.cv-intro-prompt {
+  color: #7f7cff;
+}
+.cv-intro-term .cv-caret {
+  background: #ff8a5c;
+}
+.cv-intro-out {
+  margin: 0 0 18px;
+  min-height: 1.6em;
+  color: #9ea2b6;
+}
+.cv-intro-out b {
+  color: #ffffff;
+  font-weight: 600;
+}
+.cv-intro-load {
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.cv-intro-load i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #ff8a5c, #7f7cff, #3fe0d0);
+}
