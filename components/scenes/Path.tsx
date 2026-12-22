@@ -14,21 +14,21 @@ export function Path() {
           Rewinding <em>the timeline.</em>
         </h2>
       </header>
+      <div className="cv-pa-stars" aria-hidden="true">
+        {stars.map((i) => (
+          <i
+            key={i}
+            style={
+              {
+                "--x": `${((i * 37) % 100) - 50}`,
+                "--y": `${((i * 61) % 100) - 50}`,
+                "--dl": `${-((i * 0.53) % 6)}s`,
+              } as React.CSSProperties
+            }
+          />
+        ))}
+      </div>
       <div className="cv-pa-tunnel" id="cvPaTunnel">
-        <div className="cv-pa-stars" aria-hidden="true">
-          {stars.map((i) => (
-            <i
-              key={i}
-              style={
-                {
-                  "--x": `${((i * 37) % 100) - 50}`,
-                  "--y": `${((i * 61) % 100) - 50}`,
-                  "--dl": `${-((i * 0.53) % 6)}s`,
-                } as React.CSSProperties
-              }
-            />
-          ))}
-        </div>
         <div className="cv-pa-cards" id="cvPaCards">
           {e.map((r) => (
             <article key={r.id} className="cv-pa-card">
