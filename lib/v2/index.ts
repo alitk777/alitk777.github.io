@@ -2,6 +2,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import Lenis from "lenis";
+import { pauseOffscreen } from "../offscreen";
 import { createAutoplay } from "./autoplay";
 import { wireChrome, wireCursor, wireLive, wireStatic } from "./chrome";
 import { makeEngine } from "./engine";
@@ -67,6 +68,7 @@ function start(): () => void {
   gsap.registerPlugin(ScrollTrigger, SplitText);
   html.classList.add("v2-booted", "v2-on");
   window.scrollTo(0, 0);
+  offs.push(pauseOffscreen(root, "(max-width: 900px)", "v2-off"));
 
   const lenis = new Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 0.9 });
   lenis.on("scroll", ScrollTrigger.update);

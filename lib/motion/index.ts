@@ -4,6 +4,7 @@ import { SplitText } from "gsap/SplitText";
 import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 import { TextPlugin } from "gsap/TextPlugin";
 import Lenis from "lenis";
+import { pauseOffscreen } from "../offscreen";
 import { createAutoplay } from "./autoplay";
 import { wireChrome, wireSound, wireStatic } from "./chrome";
 import { makeEngine } from "./engine";
@@ -62,6 +63,7 @@ function start(): () => void {
   root.classList.add("cine");
   html.classList.add("cv-booted", "cv-cine");
   window.scrollTo(0, 0);
+  offs.push(pauseOffscreen(root, "(max-width: 900px)", "cv-off"));
 
   const lenis = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.9 });
   lenis.on("scroll", ScrollTrigger.update);

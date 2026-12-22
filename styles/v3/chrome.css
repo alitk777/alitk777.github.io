@@ -252,6 +252,16 @@
     white-space: nowrap;
   }
   .v3-rail ol { display: none; }
+
+  /* Phones: the mood layers stay on the compositor. The gradients are soft already, so no blur,
+     the wash keeps one angle (no full-screen repaint per frame) and the overlay grain, which is
+     next to invisible on this dark ground, does not force a blended surface over the whole page. */
+  .v3-orb { filter: none; will-change: translate; }
+  .v3-wash {
+    background: linear-gradient(180deg, transparent 18%, rgba(231, 201, 138, 0.045) 48%, transparent 78%);
+    will-change: translate;
+  }
+  .v3-grain { display: none; }
 }
 @media (max-width: 640px) {
   .v3-top-name { display: none; }

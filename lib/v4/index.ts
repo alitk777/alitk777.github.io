@@ -60,6 +60,13 @@ export function boot(): () => void {
     let last = performance.now();
     let clock = 0;
     let revealed = 0;
+    // phones: once the film holds still (after the reveal), the world only breathes, so it is drawn
+    // every other frame with the time it owes; any scroll or autoplay step brings back every frame
+    const phone = matchMedia("(max-width: 860px)");
+    let idle = 0;
+    let owed = 0;
+    let skip = false;
+    let lastY = -1;
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
       const dt = Math.min((now - last) / 1000, 0.1);
@@ -71,6 +78,18 @@ export function boot(): () => void {
       const y = lenis.scroll;
       const shot = story.read(y);
       story.paint(shot, y, clock);
+      if (phone.matches) {
+        idle = Math.abs(y - lastY) < 0.05 ? idle + dt : 0;
+        lastY = y;
+        owed += dt;
+        const settled = revealed > 0 && clock - revealed > 3.4 && idle > 0.6;
+        skip = settled && !skip;
+        if (skip) return;
+        stage!.render(shot, clock, Math.min(owed, 0.1), revealed ? smooth(0, 3.2, clock - revealed) : 0);
+        owed = 0;
+        if (revealed && clock - revealed > 2 && !settled) stage!.govern(raw);
+        return;
+      }
       stage!.render(shot, clock, dt, revealed ? smooth(0, 3.2, clock - revealed) : 0);
       if (revealed && clock - revealed > 2) stage!.govern(raw);
     };

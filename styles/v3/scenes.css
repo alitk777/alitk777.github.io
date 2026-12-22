@@ -694,6 +694,8 @@
   .v3-layers li { grid-template-columns: 1fr; gap: 4px; }
   .v3-spine { display: none; }
   .v3-lens-stage { max-width: 420px; }
+  /* the shafts are soft gradients already; a live blur on a moving layer is pure cost on a phone */
+  .v3-shaft { filter: none; }
 }
 
 @media (max-width: 640px) {

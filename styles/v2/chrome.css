@@ -413,6 +413,26 @@ html.v2-on.v2-fine .v2-cur {
 }
 
 /* static footer chapter links (repeat the pipeline where its labels are hidden) */
+/* phones: chapters out of view pause their idle loops (set by lib/offscreen.ts); the pill keeps its own
+   dense card colour instead of re-blurring the page under it on every scrolled frame */
+@media (max-width: 900px) {
+  .v2-off,
+  .v2-off *,
+  .v2-off *::before,
+  .v2-off *::after {
+    animation-play-state: paused !important;
+  }
+  .v2-top-classic {
+    backdrop-filter: none;
+  }
+  /* the pipeline segments stay thin bars; a finger gets a 40px tall target */
+  .v2-pn-seg::after {
+    content: "";
+    position: absolute;
+    inset: -8px 0;
+  }
+}
+
 @media print {
   .v2-top,
   .v2-pn,

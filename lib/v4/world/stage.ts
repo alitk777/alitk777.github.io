@@ -43,7 +43,8 @@ export async function createStage(canvas: HTMLCanvasElement, onProgress: (k: num
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance" });
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.1;
-  const small = matchMedia("(max-width: 860px)").matches || (navigator.hardwareConcurrency || 8) <= 4;
+  const phone = matchMedia("(max-width: 860px)").matches;
+  const small = phone || (navigator.hardwareConcurrency || 8) <= 4;
   const N = small ? 18000 : 36000;
 
   const scene = new THREE.Scene();
@@ -196,15 +197,16 @@ export async function createStage(canvas: HTMLCanvasElement, onProgress: (k: num
     composer.render(dt);
   }
 
-  /** measure real frame time and step quality down (never up, so it cannot oscillate) */
+  /** measure real frame time and step quality down (never up, so it cannot oscillate);
+   *  phones judge on a shorter window and step at the first slow one, before the heat builds up */
   function govern(raw: number) {
     if (raw > 0.25) return;
     spent += raw;
-    if (++frames < 50) return;
+    if (++frames < (phone ? 30 : 50)) return;
     slow = spent / frames > 0.028 ? slow + 1 : 0;
     frames = 0;
     spent = 0;
-    if (slow >= 2 && level < LEVELS.length - 1) {
+    if (slow >= (phone ? 1 : 2) && level < LEVELS.length - 1) {
       level++;
       slow = 0;
       applyLevel();

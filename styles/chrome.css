@@ -616,6 +616,33 @@ html[data-theme="dark"] .cv-theme-ic .rays {
   .cv-top-name {
     display: none;
   }
+  /* phones: a frosted bar re-blurs the page under it on every scrolled frame; a dense glass reads the same */
+  .cv-top.solid {
+    background: color-mix(in srgb, var(--paper) 93%, transparent);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  /* phones: the grain is pure black (multiply) or pure white (screen); for those, normal blending gives
+     the same pixels without a blend surface re-composited under the drifting aurora every frame */
+  .cv-grain {
+    mix-blend-mode: normal;
+  }
+  /* phones: the player pills look the same, a finger gets a taller target */
+  .cv-ply-panel button {
+    position: relative;
+  }
+  .cv-ply-panel button::after {
+    content: "";
+    position: absolute;
+    inset: -6px 0;
+  }
+  /* phones: chapters out of view pause their CSS loops (set by lib/offscreen.ts) */
+  .cv-off,
+  .cv-off *,
+  .cv-off *::before,
+  .cv-off *::after {
+    animation-play-state: paused !important;
+  }
 }
 @media (hover: none) {
   .cv-glow {

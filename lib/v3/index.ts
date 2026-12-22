@@ -49,26 +49,62 @@ export function boot(): () => void {
   let prev = lenis.scroll;
   let lastTime = 0;
 
+  // Phones: the scroll mood is written on the few layers that read it, not on <html>,
+  // so a frame restyles three elements instead of the whole document.
+  const mood = Array.from(document.querySelectorAll<HTMLElement>(".v3-orb, .v3-wash"));
+  let moodKey = "";
+  let paintedY = -1;
+  const clearMood = () => {
+    html.style.removeProperty("--v3-vel");
+    html.style.removeProperty("--v3-depth");
+    for (const el of mood) {
+      el.style.removeProperty("--v3-vel");
+      el.style.removeProperty("--v3-depth");
+    }
+    moodKey = "";
+    paintedY = -1;
+  };
+
   const tick = (time: number) => {
     lenis.raf(time * 1000);
     const dt = lastTime ? Math.min(48, (time - lastTime) * 1000) : 16;
     lastTime = time;
     const y = lenis.scroll;
-    paintChapter();
+    const lite = !px.wide.matches;
+    if (!lite || y !== paintedY) {
+      paintChapter();
+      paintedY = y;
+    }
     const aim = Math.max(-1, Math.min(1, (y - prev) / 16));
     prev = y;
     vel += (aim - vel) * (1 - Math.exp(-dt / 140));
     if (Math.abs(vel) < 0.0008) vel = 0;
     const depth = Math.max(0, Math.min(1, y / max));
-    html.style.setProperty("--v3-vel", vel.toFixed(4));
-    html.style.setProperty("--v3-depth", depth.toFixed(4));
+    if (lite) {
+      const v = vel.toFixed(3);
+      const d = depth.toFixed(3);
+      const key = v + d;
+      if (key !== moodKey) {
+        moodKey = key;
+        for (const el of mood) {
+          el.style.setProperty("--v3-vel", v);
+          el.style.setProperty("--v3-depth", d);
+        }
+      }
+    } else {
+      html.style.setProperty("--v3-vel", vel.toFixed(4));
+      html.style.setProperty("--v3-depth", depth.toFixed(4));
+    }
     px.update(y, dt, dt > 180);
     if (bar) bar.style.transform = `scaleX(${Math.min(1, y / max).toFixed(4)})`;
     if (tc) {
       const seconds = Math.round(depth * 154);
-      tc.textContent = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+      const stamp = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+      if (!lite || tc.textContent !== stamp) tc.textContent = stamp;
     }
   };
+  on(px.wide, "change", clearMood);
+  offs.push(clearMood);
 
   gsap.ticker.add(tick);
   gsap.ticker.lagSmoothing(0);
