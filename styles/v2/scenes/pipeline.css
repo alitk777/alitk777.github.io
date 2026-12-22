@@ -1,0 +1,184 @@
+/* 03 · lifecycle: a staircase of six job cards; the camera climbs it, the kernel hops tread to tread */
+.v2-life-world {
+  position: relative;
+  margin-top: clamp(22px, 4vh, 44px);
+}
+.v2-life-steps {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: end;
+  gap: 12px;
+}
+.v2-life-step {
+  height: calc(176px + var(--i) * 30px);
+}
+.v2-life-card {
+  position: relative;
+  height: 100%;
+  padding: 16px 16px 18px;
+  border: 1px solid var(--v2-line);
+  border-top: 6px solid var(--v2-ink);
+  border-radius: 6px 6px var(--v2-r) var(--v2-r);
+  background: var(--v2-card);
+  box-shadow: var(--v2-shadow);
+  transition: border-color 0.3s, background 0.3s;
+}
+.v2-life-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--v2-ink-3);
+}
+.v2-life-st {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.v2-life-st b {
+  display: none;
+  font-weight: 600;
+}
+/* static page: every job has passed */
+.v2-life-p {
+  display: inline !important;
+  color: var(--v2-acid-ink);
+}
+.v2-life-spin {
+  display: none;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--v2-ink);
+  border-right-color: transparent;
+  border-radius: 50%;
+}
+.v2-life-t {
+  margin-top: 14px;
+  font-family: var(--v2-fd);
+  font-size: clamp(1.35rem, 2vw, 1.9rem);
+  line-height: 1;
+  font-variation-settings: "wdth" 82, "wght" 800;
+}
+.v2-life-d {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--v2-ink-2);
+}
+.v2-life-token {
+  display: none;
+}
+
+/* ---------- cinematic: a real staircase wider than the screen ---------- */
+html.v2-on .v2-life-world {
+  --sw: clamp(220px, 21vw, 290px);
+  --sg: 14px;
+  height: min(56vh, 500px);
+  clip-path: inset(-60vh -200vw 0 -200vw);
+}
+html.v2-on .v2-life-track {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+html.v2-on .v2-life-steps {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+html.v2-on .v2-life-step {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--i) * (var(--sw) + var(--sg)));
+  width: var(--sw);
+  height: calc(40% + var(--i) * 11%);
+}
+html.v2-on .v2-life-card {
+  border-top-color: var(--v2-line-2);
+  background: var(--v2-card-2);
+}
+html.v2-on .v2-life-card :is(.v2-life-t, .v2-life-d) {
+  opacity: 0.42;
+  transition: opacity 0.3s;
+}
+html.v2-on .v2-life-p {
+  display: none !important;
+}
+html.v2-on .v2-life-q {
+  display: inline;
+}
+html.v2-on .is-run .v2-life-card,
+html.v2-on .is-pass .v2-life-card {
+  background: var(--v2-card);
+}
+html.v2-on .is-run .v2-life-card :is(.v2-life-t, .v2-life-d),
+html.v2-on .is-pass .v2-life-card :is(.v2-life-t, .v2-life-d) {
+  opacity: 1;
+}
+html.v2-on .is-run .v2-life-card {
+  border-top-color: var(--v2-acid-2);
+}
+html.v2-on .is-run .v2-life-q {
+  display: none;
+}
+html.v2-on .is-run .v2-life-r {
+  display: inline;
+  color: var(--v2-ink);
+}
+html.v2-on .is-run .v2-life-spin {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .v2-life-spin {
+    animation: v2-spin 0.8s linear infinite;
+  }
+}
+html.v2-on .is-pass .v2-life-card {
+  border-top-color: var(--v2-ink);
+}
+html.v2-on .is-pass .v2-life-q,
+html.v2-on .is-pass .v2-life-r {
+  display: none;
+}
+html.v2-on .is-pass .v2-life-p {
+  display: inline !important;
+}
+html.v2-on .v2-life-token {
+  display: block;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 58px;
+  height: 58px;
+  z-index: 2;
+  pointer-events: none;
+  will-change: transform;
+}
+.v2-life-k {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 8px 10px rgba(16, 20, 12, 0.25));
+}
+
+@media (max-width: 900px) {
+  .v2-life-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .v2-life-step {
+    height: auto;
+  }
+  html.v2-on .v2-life-world {
+    --sw: min(64vw, 260px);
+    --sg: 10px;
+    height: min(54vh, 460px);
+  }
+  html.v2-on .v2-life-token {
+    width: 46px;
+    height: 46px;
+  }
+  .v2-life-d {
+    font-size: 13.5px;
+  }
+}

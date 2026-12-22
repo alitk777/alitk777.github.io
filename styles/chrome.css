@@ -627,3 +627,88 @@ html[data-theme="dark"] .cv-theme-ic .rays {
 html:not(.cv-cine) .cv-ply {
   display: none;
 }
+
+/* ---------- versions menu: the other takes of this CV ---------- */
+.cv-vers {
+  position: relative;
+}
+.cv-vers > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.cv-vers > summary::-webkit-details-marker {
+  display: none;
+}
+.cv-vers-btn .cv-vers-caret {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.3s var(--ease-out);
+}
+.cv-vers[open] .cv-vers-caret {
+  transform: rotate(180deg);
+}
+.cv-vers[open] > summary {
+  border-color: var(--core);
+  color: var(--ink);
+  background: var(--card);
+}
+.cv-vers-list {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 50;
+  width: 280px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--glass-3);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  box-shadow: 0 18px 40px -18px rgba(19, 21, 31, 0.35);
+}
+.cv-vers-list a,
+.cv-vers-here {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  grid-template-areas: "tag name" ". note";
+  column-gap: 8px;
+  padding: 9px 10px;
+  border-radius: 11px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.cv-vers-list a:hover,
+.cv-vers-list a:focus-visible {
+  background: var(--card);
+  outline: none;
+}
+.cv-vers-list i {
+  grid-area: tag;
+  font: 600 11px var(--font-mono);
+  font-style: normal;
+  color: var(--core);
+  align-self: center;
+}
+.cv-vers-list b {
+  grid-area: name;
+  font: 600 14px var(--font-display);
+}
+.cv-vers-list small {
+  grid-area: note;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.cv-vers-here {
+  opacity: 0.6;
+}
+@media (max-width: 520px) {
+  .cv-vers-list {
+    position: fixed;
+    top: calc(var(--top-h) + 4px);
+    left: var(--pad);
+    right: var(--pad);
+    width: auto;
+  }
+}

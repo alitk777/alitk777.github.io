@@ -1,0 +1,167 @@
+/* 07 · leadership: five spec sheets. Static page: dealt onto the table as one clean row.
+   Cinematic: the motion layer starts them as one deck, fans them out like a hand, then deals them back to
+   this row (transforms on .v2-st-card only; the row layout below is the landing spot). */
+.v2-st-in {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(26px, 5vh, 56px);
+}
+.v2-st-cards {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  perspective: 1400px;
+}
+.v2-st-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(220px, 32vh, 300px);
+  padding: 16px 30px 24px 16px;
+  border-radius: 6px var(--v2-r-lg) 6px 6px;
+  background: var(--v2-card);
+  border: 1px solid var(--v2-line-2);
+  box-shadow: var(--v2-shadow);
+  transform-origin: 50% 120%;
+}
+/* a punched binder strip on the left edge: these are documents the team keeps open */
+.v2-st-card::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 16px;
+  bottom: 16px;
+  width: 5px;
+  background: radial-gradient(circle, var(--v2-bg-2) 2px, transparent 2.5px) 0 0 / 5px 14px repeat-y;
+}
+.v2-st-card::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 0 0 6px 0;
+  background: linear-gradient(135deg, transparent 50%, var(--v2-card-3) 50%);
+}
+.v2-st-card > * {
+  padding-left: 10px;
+}
+.v2-st-no {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--v2-ink-3);
+}
+.v2-st-tick {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--v2-acid);
+  box-shadow: 0 0 0 1px rgba(16, 20, 12, 0.18);
+}
+.v2-st-tick::before {
+  content: "";
+  width: 8px;
+  height: 4px;
+  margin-top: -2px;
+  border-left: 2px solid var(--v2-ink);
+  border-bottom: 2px solid var(--v2-ink);
+  rotate: -45deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .v2-st-tick {
+    animation: v2-pulse 3s ease-out infinite;
+    animation-delay: var(--d, 0s);
+  }
+}
+.v2-st-card h3 {
+  margin-top: auto;
+  padding-top: 26px;
+  font-family: var(--v2-fd);
+  font-size: clamp(1.25rem, 1.75vw, 1.7rem);
+  line-height: 1;
+  font-variation-settings: "wdth" 80, "wght" 800;
+  text-wrap: balance;
+}
+.v2-st-d {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.42;
+  color: var(--v2-ink-2);
+}
+/* one card in five carries the primary fill so the row has a beat */
+.v2-st-card:nth-child(3) {
+  background: var(--v2-carbon);
+  border-color: var(--v2-carbon);
+  color: var(--v2-carbon-ink);
+}
+.v2-st-card:nth-child(3) .v2-st-no {
+  color: var(--v2-carbon-ink-2);
+}
+.v2-st-card:nth-child(3) .v2-st-d {
+  color: var(--v2-carbon-ink-2);
+}
+.v2-st-card:nth-child(3)::before {
+  background-image: radial-gradient(circle, var(--v2-bg) 2px, transparent 2.5px);
+}
+.v2-st-card:nth-child(3)::after {
+  background: linear-gradient(135deg, transparent 50%, var(--v2-carbon-2) 50%);
+}
+
+/* ---------- cinematic ---------- */
+html.v2-on .v2-st-card {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* 3 over 2, the second row centred under the first */
+@media (max-width: 1100px) {
+  .v2-st-cards {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .v2-st-card {
+    grid-column: span 2;
+    min-height: 0;
+  }
+  .v2-st-card:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+}
+@media (max-width: 900px) {
+  .v2-st-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .v2-st-card,
+  .v2-st-card:nth-child(4) {
+    grid-column: auto;
+    padding: 12px 22px 16px 12px;
+  }
+  .v2-st-card h3 {
+    padding-top: 16px;
+    font-size: 1.12rem;
+  }
+  .v2-st-d {
+    font-size: 13px;
+  }
+  .v2-st-card:last-child {
+    grid-column: 1 / -1;
+  }
+  .v2-st-card::after {
+    width: 30px;
+    height: 30px;
+  }
+}
+@media (max-width: 900px) and (max-height: 760px) {
+  html.v2-on .v2-st-d {
+    display: none;
+  }
+}

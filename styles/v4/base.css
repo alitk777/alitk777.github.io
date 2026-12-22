@@ -1,0 +1,58 @@
+/* v4 "Noise to signal": one field of points in a dark latent space; the scroll denoises it.
+   Four flows keep one colour everywhere (from the profile's `c`): core violet, interface cyan, services mint,
+   data amber. White-hot is the signal itself. */
+:root {
+  --v4-ink: #eaf0fa;
+  --v4-ink-2: rgba(234, 240, 250, 0.72);
+  --v4-ink-3: rgba(234, 240, 250, 0.48);
+  --v4-night: #05070d;
+  --v4-core: #a68cff;
+  --v4-ui: #4fd6ff;
+  --v4-svc: #46f0b0;
+  --v4-data: #ffb54a;
+  --v4-signal: #f2fbff;
+  --v4-shade: 4, 5, 12; /* rgb of the caption scrim, retinted by the film per chapter */
+  --v4-pad: clamp(18px, 4.4vw, 72px);
+  --v4-dock-h: 84px;
+  --v4-top-h: 76px;
+  --v4-sans: var(--v4-f-sans), "Inter Tight", system-ui, sans-serif;
+  --v4-mono: var(--v4-f-mono), "JetBrains Mono", ui-monospace, monospace;
+  --v4-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --v4-grad: linear-gradient(90deg, var(--v4-core), var(--v4-ui) 38%, var(--v4-svc) 68%, var(--v4-data));
+}
+[data-flow="core"] { --flow: var(--v4-core); }
+[data-flow="ui"] { --flow: var(--v4-ui); }
+[data-flow="svc"] { --flow: var(--v4-svc); }
+[data-flow="data"] { --flow: var(--v4-data); }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--v4-night); -webkit-text-size-adjust: 100%; scrollbar-width: thin; scrollbar-color: rgba(234, 240, 250, 0.16) transparent; }
+.v4-body { margin: 0; font: 400 16px/1.55 var(--v4-sans); color: var(--v4-ink); overflow-x: clip; }
+h1, h2, h3, p, ol, ul, dl, dd { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--v4-ui); outline-offset: 3px; }
+::selection { background: var(--v4-ui); color: var(--v4-night); }
+.v4-skip { position: fixed; left: 12px; top: -80px; z-index: 90; padding: 10px 16px; background: var(--v4-ui); color: var(--v4-night); border-radius: 6px; }
+.v4-skip:focus { top: 12px; }
+.v4-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.v4-canvas { position: fixed; inset: 0; width: 100%; height: 100lvh; display: block; z-index: 0; }
+/* caption side of the frame: a soft shade so the type holds over every light */
+.v4-grade {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(var(--v4-shade), 0.86) 0%, rgba(var(--v4-shade), 0.62) 26%, rgba(var(--v4-shade), 0) 56%),
+    linear-gradient(180deg, rgba(var(--v4-shade), 0.55) 0%, rgba(var(--v4-shade), 0) 18%, rgba(var(--v4-shade), 0) 74%, rgba(var(--v4-shade), 0.72) 100%);
+}
+.v4-main { position: relative; z-index: 2; }
+.v4-still .v4-canvas, .v4-still .v4-grade { display: none; }
+
+@media (max-width: 860px) {
+  :root { --v4-dock-h: 70px; --v4-top-h: 62px; }
+  .v4-grade {
+    background: linear-gradient(180deg, rgba(var(--v4-shade), 0.62) 0%, rgba(var(--v4-shade), 0) 16%, rgba(var(--v4-shade), 0) 30%,
+      rgba(var(--v4-shade), 0.8) 58%, rgba(var(--v4-shade), 0.95) 100%);
+  }
+}

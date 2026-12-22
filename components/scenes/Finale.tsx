@@ -1,4 +1,5 @@
 import { contacts, profile } from "@/content/profile";
+import { cvVersions } from "@/content/versions";
 import { CoreOrb } from "@/components/shared/CoreOrb";
 import { PaletteButton, PrintButton, ReplayButton } from "@/components/chrome/ActionButtons";
 
@@ -33,6 +34,20 @@ export function Finale() {
           <ReplayButton className="cv-btn" />
           <PaletteButton className="cv-btn cv-btn-k" />
         </div>
+        <nav className="cv-fin-vers" aria-label="Other versions of this CV">
+          <p>Want another take on the same story?</p>
+          <ul>
+            {cvVersions.map((v) => (
+              <li key={v.href}>
+                <a href={v.href}>
+                  <i>{v.tag}</i>
+                  <b>{v.name}</b>
+                  <small>{v.note}</small>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
       <div className="cv-fin-orb">
         <CoreOrb variant="finale" />

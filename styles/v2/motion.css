@@ -1,0 +1,17 @@
+/* v2 motion-only adjustments (cinematic mode, html.v2-on). Scene layouts live in scenes/*.css. */
+
+/* 04 · the pull-back zooms deep into the onion: keep the zoom inside its own window so a magnified
+   boundary never slides over the headline column */
+html.v2-on .v2-lay-stage {
+  clip-path: inset(-28px);
+}
+
+/* 03 · the token rides the stairs; the hop arc may rise above the world box */
+html.v2-on .v2-life-token {
+  transform-origin: 50% 100%;
+}
+
+/* 08 · cards roll in on X: keep the drum's back face out of sight */
+html.v2-on .v2-rel-card {
+  backface-visibility: hidden;
+}

@@ -1,0 +1,73 @@
+/* v2 "The Build": one palette, defined once.
+   Cool concrete daylight ground (not white, not dark), one acid primary used as a highlighter fill,
+   three flows that each mean one layer of a system. Carbon is reserved for the few "machine" surfaces
+   (console, terminal, intro/veil tiles). */
+:root {
+  /* ground */
+  --v2-bg: #e7eae3;
+  --v2-bg-2: #dde1d7;
+  --v2-card: #f6f8f2;
+  --v2-card-2: #eef1e9;
+  --v2-card-3: #e3e7dc;
+  --v2-line: rgba(16, 20, 12, 0.1);
+  --v2-line-2: rgba(16, 20, 12, 0.2);
+  --v2-line-3: rgba(16, 20, 12, 0.34);
+
+  /* ink (AA on --v2-bg and --v2-card) */
+  --v2-ink: #10140c;
+  --v2-ink-2: #383f31;
+  --v2-ink-3: #565e4f;
+
+  /* machine surfaces */
+  --v2-carbon: #12150f;
+  --v2-carbon-2: #1b2016;
+  --v2-carbon-line: rgba(214, 255, 170, 0.12);
+  --v2-carbon-ink: #e9eee0;
+  --v2-carbon-ink-2: #a9b29c;
+
+  /* primary: the build itself (architecture, core, progress). Fill colour; never small text on light. */
+  --v2-acid: #c6ff3a;
+  --v2-acid-2: #a8e61a;
+  --v2-acid-ink: #3a6300; /* text-safe acid on light ground */
+  --v2-acid-glow: rgba(160, 230, 20, 0.45);
+  --v2-on-acid: #10140c;
+
+  /* flows: fill + text-safe ink */
+  --v2-cyan: #19b6e6; /* interface */
+  --v2-cyan-ink: #006a8e;
+  --v2-pink: #ff4f96; /* services */
+  --v2-pink-ink: #ad0f55;
+  --v2-amber: #ffad2a; /* data */
+  --v2-amber-ink: #835000;
+
+  /* shape + rhythm */
+  --v2-r: 12px;
+  --v2-r-lg: 22px;
+  --v2-pad: clamp(18px, 5vw, 76px);
+  --v2-max: 1320px;
+  --v2-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --v2-shadow: 0 1px 0 rgba(16, 20, 12, 0.04), 0 18px 40px -22px rgba(16, 20, 12, 0.35);
+
+  /* type */
+  --v2-fd: var(--v2-f-display), "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --v2-fb: var(--v2-f-body), "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --v2-fm: var(--v2-f-mono), "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+/* flow classes: set --v2-c (fill) and --v2-ci (text-safe) once, everything inside reads them */
+.v2-f-core {
+  --v2-c: var(--v2-acid);
+  --v2-ci: var(--v2-acid-ink);
+}
+.v2-f-ui {
+  --v2-c: var(--v2-cyan);
+  --v2-ci: var(--v2-cyan-ink);
+}
+.v2-f-svc {
+  --v2-c: var(--v2-pink);
+  --v2-ci: var(--v2-pink-ink);
+}
+.v2-f-data {
+  --v2-c: var(--v2-amber);
+  --v2-ci: var(--v2-amber-ink);
+}

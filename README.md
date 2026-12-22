@@ -2,7 +2,7 @@
 
 Cinematic online CV: software engineer, software architect, full-stack developer.
 
-The published site is the original eleven-chapter version (the main CV). It is a static export of Next.js and is served at [https://alitk777.github.io](https://alitk777.github.io).
+The published site is the original eleven-chapter version (the main CV) plus three other takes on the same story: `/v2` The Build, `/v3` Prime and `/v4` Noise to signal. The classic page reaches them from the "Versions" menu in the top bar, from the contact chapter and from the footer. It is a static export of Next.js and is served at [https://alitk777.github.io](https://alitk777.github.io).
 
 ```bash
 nvm use && npm install

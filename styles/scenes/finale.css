@@ -127,3 +127,70 @@
     width: min(92vw, 52svh);
   }
 }
+
+/* ---------- the other takes of this CV ---------- */
+.cv-fin-vers {
+  margin-top: 30px;
+  max-width: 460px;
+}
+.cv-fin-vers p {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.cv-fin-vers ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cv-fin-vers a {
+  display: grid;
+  grid-template-columns: 30px auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 10px;
+  padding: 11px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--glass-2);
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.25s, background 0.25s, transform 0.25s var(--ease-out);
+}
+.cv-fin-vers a:hover,
+.cv-fin-vers a:focus-visible {
+  border-color: var(--core);
+  background: var(--card);
+  transform: translateX(4px);
+  outline: none;
+}
+.cv-fin-vers i {
+  font: 600 11px var(--font-mono);
+  font-style: normal;
+  color: var(--core);
+}
+.cv-fin-vers b {
+  font: 600 15px var(--font-display);
+}
+.cv-fin-vers small {
+  font-size: 12px;
+  color: var(--ink-3);
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  .cv-fin-vers a {
+    grid-template-columns: 30px 1fr;
+  }
+  .cv-fin-vers small {
+    grid-column: 2;
+    text-align: left;
+    white-space: normal;
+  }
+}

@@ -1,0 +1,242 @@
+/* 00 · boot: the name on the width axis, the kernel as its O. Also owns the act-I stage frame. */
+
+/* ---------- the kernel (shared hero element) ---------- */
+.v2-k {
+  display: block;
+  overflow: visible;
+  max-width: none;
+}
+.v2-k-body {
+  fill: var(--v2-acid);
+  stroke: rgba(16, 20, 12, 0.18);
+  stroke-width: 1.5;
+}
+.v2-k-sheen {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.75);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.v2-k-core {
+  fill: var(--v2-carbon);
+}
+.v2-k-dot {
+  fill: var(--v2-acid);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.v2-k-mem {
+  fill: none;
+  stroke: var(--v2-carbon);
+  stroke-width: 2.5;
+  stroke-dasharray: 3 5;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.v2-k-ping {
+  fill: none;
+  stroke: var(--v2-acid-2);
+  stroke-width: 2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .v2-k-mem {
+    animation: v2-spin 14s linear infinite;
+  }
+  .v2-k-dot {
+    animation: v2-breathe 1.8s ease-in-out infinite;
+  }
+  .v2-k-ping {
+    animation: v2-ping 2.8s ease-out infinite;
+  }
+}
+
+/* ---------- boot ---------- */
+.v2-boot-in {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2.4vh, 26px);
+}
+.v2-boot-name {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--v2-fd);
+  font-weight: 900;
+  font-size: min(18.6vw, 30vh);
+  line-height: 0.8;
+  letter-spacing: -0.015em;
+  color: var(--v2-ink);
+  margin-left: -0.04em;
+}
+.v2-boot-line {
+  display: block;
+  white-space: nowrap;
+}
+.v2-boot-c {
+  --w: 84;
+  display: inline-block;
+  font-variation-settings: "wdth" var(--w), "wght" 900;
+}
+.v2-boot-o {
+  position: relative;
+  display: inline-block;
+  font-variation-settings: "wdth" 84, "wght" 900;
+}
+.v2-boot-o-ghost {
+  visibility: hidden;
+}
+.v2-boot-k {
+  position: absolute;
+  left: 50%;
+  top: 53%;
+  width: 0.74em;
+  height: 0.74em;
+  translate: -50% -50%;
+}
+.v2-boot-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr) minmax(0, 1.3fr);
+  gap: clamp(16px, 3vw, 48px);
+  align-items: start;
+  padding-top: clamp(12px, 2vh, 20px);
+  border-top: 1px solid var(--v2-line-2);
+}
+.v2-boot-role {
+  font-size: 14px;
+  color: var(--v2-ink);
+  min-height: 1.6em;
+}
+.v2-boot-prompt {
+  color: var(--v2-acid-ink);
+  font-weight: 600;
+}
+.v2-boot-caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.18em;
+  background: var(--v2-acid-2);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .v2-boot-caret {
+    animation: v2-blink 1s steps(1) infinite;
+  }
+}
+.v2-boot-tag {
+  font-family: var(--v2-fd);
+  font-size: clamp(1.25rem, 2.1vw, 1.9rem);
+  line-height: 1.05;
+  font-variation-settings: "wdth" 88, "wght" 720;
+  text-wrap: balance;
+}
+.v2-boot-lead {
+  font-size: 15px;
+  color: var(--v2-ink-2);
+  max-width: 46ch;
+}
+.v2-boot-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-end;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--v2-ink-3);
+  filter: opacity(0.8);
+  transition: filter 0.2s;
+}
+.v2-boot-cue:hover {
+  filter: opacity(1);
+}
+html:not(.v2-on) .v2-boot-cue {
+  display: none;
+}
+.v2-boot-cue-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--v2-acid-2);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .v2-boot-cue-dot {
+    animation: v2-pulse 1.8s ease-out infinite;
+  }
+}
+.v2-boot-cue-run {
+  padding: 6px 12px;
+  border: 1px solid var(--v2-line-2);
+  border-radius: 999px;
+  background: var(--v2-card);
+  font: 600 12px/1 var(--v2-fm);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--v2-ink);
+  cursor: pointer;
+}
+.v2-boot-cue-run:hover {
+  background: var(--v2-acid);
+}
+
+@media (max-width: 900px) {
+  .v2-boot-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .v2-boot-lead {
+    font-size: 14px;
+  }
+  .v2-boot-cue {
+    align-self: flex-start;
+  }
+}
+@media (max-width: 900px) and (max-height: 760px), (max-height: 600px) {
+  .v2-boot-lead {
+    display: none;
+  }
+}
+
+/* ---------- act I stage (cinematic only): boot on top, whoami underneath, a lime tile wall between ---------- */
+.v2-stage-tiles {
+  display: none;
+}
+html.v2-on .v2-stage {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: clip;
+}
+html.v2-on .v2-stage > .v2-ch {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  height: 100%;
+  padding-top: clamp(72px, 10vh, 108px);
+  padding-bottom: clamp(64px, 9vh, 92px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+html.v2-on .v2-boot {
+  z-index: 2;
+  background: var(--v2-bg);
+}
+html.v2-on .v2-who {
+  z-index: 1;
+}
+html.v2-on .v2-stage-tiles {
+  display: grid;
+  z-index: 3;
+  pointer-events: none;
+  visibility: hidden;
+}
+.v2-stage-tiles .v2-tile {
+  background: var(--v2-acid);
+  box-shadow: none;
+}
+html.v2-on .v2-boot-name {
+  will-change: transform;
+}

@@ -1,0 +1,373 @@
+/* 06 · Core Insurance: a carbon configuration console wired by a bus to the product it shapes.
+   Static page: every switch is on, every slot filled, the product is live.
+   Cinematic: switches start off, slots empty, status draft; the motion layer adds .is-on to a
+   .v2-fl-param and the .v2-fl-slot at the same index, then .is-live on #v2FlProd. #v2FlPk is the packet
+   it moves along the bus (x in px across .v2-fl-rig). */
+.v2-fl-in {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 3.2vh, 34px);
+}
+.v2-fl-text {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: clamp(20px, 4vw, 64px);
+  align-items: end;
+}
+.v2-fl-lead {
+  margin-top: 0;
+  font-size: clamp(0.95rem, 1.05vw, 1.05rem);
+}
+
+/* ---------- the rig ---------- */
+.v2-fl-rig {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(56px, 9vw, 130px) minmax(0, 1fr);
+  align-items: center;
+}
+
+/* console: a machine surface */
+.v2-fl-con {
+  position: relative;
+  z-index: 1;
+  padding: 16px 16px 12px;
+  border-radius: var(--v2-r-lg);
+  background: var(--v2-carbon);
+  color: var(--v2-carbon-ink);
+  box-shadow: 0 30px 60px -36px rgba(16, 20, 12, 0.7);
+}
+.v2-fl-con-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--v2-carbon-line);
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--v2-carbon-ink-2);
+}
+.v2-fl-con-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--v2-acid);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .v2-fl-con-dot {
+    animation: v2-pulse 1.8s ease-out infinite;
+  }
+}
+.v2-fl-params {
+  display: grid;
+}
+.v2-fl-param {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 2px;
+  font-size: 14px;
+  border-bottom: 1px dashed var(--v2-carbon-line);
+}
+.v2-fl-param:last-child {
+  border-bottom: 0;
+}
+/* a switch: static = on */
+.v2-fl-sw {
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--v2-acid);
+  transition: background 0.25s var(--v2-ease);
+}
+.v2-fl-sw > i {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--v2-carbon);
+  transform: translateX(16px);
+  transition: transform 0.3s var(--v2-ease), background 0.25s;
+}
+
+/* bus */
+.v2-fl-bus {
+  display: block;
+  width: 100%;
+  height: 40px;
+  overflow: visible;
+}
+.v2-fl-bus-base {
+  fill: none;
+  stroke: var(--v2-line-3);
+  stroke-width: 2;
+  stroke-dasharray: 3 5;
+  vector-effect: non-scaling-stroke;
+}
+.v2-fl-bus-run {
+  vector-effect: non-scaling-stroke;
+}
+.v2-fl-pk {
+  display: none;
+}
+
+/* product: the live card */
+.v2-fl-prod {
+  position: relative;
+  z-index: 1;
+  padding: 16px 18px 18px;
+  border-radius: var(--v2-r-lg);
+  background: var(--v2-card);
+  border: 1px solid var(--v2-line-2);
+  box-shadow: var(--v2-shadow);
+}
+.v2-fl-prod-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--v2-line);
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--v2-ink-3);
+}
+.v2-fl-status b {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+.v2-fl-draft {
+  display: none !important;
+  border: 1px dashed var(--v2-line-3);
+  color: var(--v2-ink-3);
+}
+.v2-fl-live {
+  background: var(--v2-acid);
+  color: var(--v2-on-acid);
+}
+.v2-fl-live::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--v2-carbon);
+}
+.v2-fl-slots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 14px;
+}
+.v2-fl-slot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 13.5px;
+  line-height: 1.25;
+  transition: opacity 0.3s;
+}
+.v2-fl-slot > i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--v2-ink);
+  color: var(--v2-acid);
+  font: normal 700 11px/1 var(--v2-fm);
+  transition: background 0.25s, color 0.25s, transform 0.3s var(--v2-ease);
+}
+.v2-fl-out {
+  margin-top: 14px;
+  padding: 11px 14px;
+  border-radius: var(--v2-r);
+  background: var(--v2-acid);
+  font-family: var(--v2-fd);
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  line-height: 1.1;
+  font-variation-settings: "wdth" 84, "wght" 760;
+  color: var(--v2-on-acid);
+}
+
+/* ---------- notes ---------- */
+.v2-fl-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  counter-reset: fl;
+}
+.v2-fl-notes li {
+  position: relative;
+  padding-top: 12px;
+  border-top: 1px solid var(--v2-line-2);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--v2-ink-2);
+  counter-increment: fl;
+}
+.v2-fl-notes li::before {
+  content: "0" counter(fl);
+  display: block;
+  margin-bottom: 4px;
+  font: 600 11px/1 var(--v2-fm);
+  letter-spacing: 0.12em;
+  color: var(--v2-pink-ink);
+}
+
+/* ---------- cinematic: start as draft, the motion layer switches things on ---------- */
+html.v2-on .v2-fl-sw {
+  background: rgba(233, 238, 224, 0.16);
+}
+html.v2-on .v2-fl-sw > i {
+  background: var(--v2-carbon-ink-2);
+  transform: none;
+}
+html.v2-on .v2-fl-param.is-on .v2-fl-sw {
+  background: var(--v2-acid);
+}
+html.v2-on .v2-fl-param.is-on .v2-fl-sw > i {
+  background: var(--v2-carbon);
+  transform: translateX(16px);
+}
+html.v2-on .v2-fl-slot {
+  opacity: 0.4;
+}
+html.v2-on .v2-fl-slot > i {
+  background: transparent;
+  color: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--v2-line-3);
+  transform: scale(0.86);
+}
+html.v2-on .v2-fl-slot.is-on {
+  opacity: 1;
+}
+html.v2-on .v2-fl-slot.is-on > i {
+  background: var(--v2-ink);
+  color: var(--v2-acid);
+  box-shadow: none;
+  transform: none;
+}
+html.v2-on .v2-fl-draft {
+  display: inline-flex !important;
+}
+html.v2-on .v2-fl-live {
+  display: none;
+}
+html.v2-on .v2-fl-prod.is-live .v2-fl-draft {
+  display: none !important;
+}
+html.v2-on .v2-fl-prod.is-live .v2-fl-live {
+  display: inline-flex;
+}
+html.v2-on .v2-fl-prod.is-live {
+  border-color: var(--v2-acid-2);
+  box-shadow: var(--v2-shadow), 0 0 0 4px rgba(198, 255, 58, 0.35);
+}
+html.v2-on .v2-fl-pk {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 4px;
+  background: var(--v2-acid);
+  box-shadow: 0 0 0 2px var(--v2-carbon), 0 0 18px 4px var(--v2-acid-glow);
+  pointer-events: none;
+  will-change: transform;
+}
+html.v2-on .v2-fl-con,
+html.v2-on .v2-fl-prod {
+  will-change: transform, filter;
+}
+
+/* a pinned screen has no room to spare on short viewports: tighter rows, the notes wait for the static page */
+@media (max-height: 860px) {
+  html.v2-on .v2-fl-param {
+    padding: 6px 2px;
+    font-size: 13.5px;
+  }
+  html.v2-on .v2-fl-con-h,
+  html.v2-on .v2-fl-prod-h {
+    padding-bottom: 9px;
+  }
+  html.v2-on .v2-fl-slot {
+    padding: 4px 0;
+  }
+  html.v2-on .v2-fl-out {
+    margin-top: 10px;
+    padding: 9px 12px;
+  }
+  html.v2-on .v2-fl-notes {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .v2-fl-text {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .v2-fl-rig {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 34px auto;
+  }
+  .v2-fl-bus {
+    width: 40px;
+    height: 34px;
+    justify-self: center;
+    rotate: 90deg;
+  }
+  .v2-fl-params {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 14px;
+  }
+  .v2-fl-param {
+    padding: 6px 2px;
+    font-size: 12.5px;
+    line-height: 1.25;
+  }
+  .v2-fl-param:nth-last-child(2) {
+    border-bottom: 0;
+  }
+  .v2-fl-slots {
+    gap: 2px 10px;
+  }
+  .v2-fl-slot {
+    font-size: 12.5px;
+    padding: 4px 0;
+  }
+  .v2-fl-notes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  html.v2-on .v2-fl-lead,
+  html.v2-on .v2-fl-notes {
+    display: none;
+  }
+  html.v2-on .v2-fl-con {
+    padding: 12px 14px 8px;
+  }
+  html.v2-on .v2-fl-pk {
+    left: 50%;
+    top: 0;
+    margin: -7px 0 0 -7px;
+  }
+}

@@ -1,0 +1,60 @@
+/* intro curtain: tile wall + compile meter. Never blocks: no JS → hidden; motion fails → CSS clears it. */
+.v2-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  pointer-events: none;
+  animation: v2-intro-fail 0.4s 4.2s forwards;
+}
+html:not(.v2-js) .v2-intro,
+html.v2-intro-off .v2-intro {
+  display: none;
+}
+html.v2-booted .v2-intro {
+  animation: none;
+}
+.v2-intro .v2-tile {
+  background: var(--v2-carbon);
+  box-shadow: inset 0 0 0 0.5px var(--v2-carbon-line);
+}
+.v2-intro-meter {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  gap: 10px;
+  width: min(320px, 70vw);
+  translate: -50% -50%;
+}
+.v2-intro-lbl {
+  font: 500 11px/1 var(--v2-fm);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--v2-carbon-ink-2);
+}
+.v2-intro-num {
+  font: 900 clamp(64px, 12vw, 120px) / 0.9 var(--v2-fd);
+  font-variation-settings: "wdth" 125, "wght" 900;
+  color: var(--v2-acid);
+  font-variant-numeric: tabular-nums;
+}
+.v2-intro-bar {
+  display: block;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(233, 238, 224, 0.14);
+  overflow: hidden;
+}
+.v2-intro-bar i {
+  display: block;
+  height: 100%;
+  background: var(--v2-acid);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+@keyframes v2-intro-fail {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

@@ -1,0 +1,88 @@
+/* 02 · principle: the read-along. One huge verbatim sentence, a reading head, three highlighter swipes. */
+.v2-pr-in {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 3.4vh, 36px);
+}
+.v2-pr-quote {
+  max-width: 22ch;
+  font-size: clamp(2rem, 5.2vw, 5rem);
+}
+.v2-pr-line {
+  position: relative;
+  font-family: var(--v2-fd);
+  font-size: 1em;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  font-variation-settings: "wdth" 80, "wght" 760;
+  color: var(--v2-ink);
+}
+.v2-pr-w {
+  display: inline-block;
+}
+.v2-pr-hl::before {
+  height: 0.38em;
+  bottom: 0.06em;
+}
+.v2-pr-head {
+  display: none;
+}
+html.v2-on .v2-pr-head {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0.1em;
+  height: 0.86em;
+  border-radius: 2px;
+  background: var(--v2-ink);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.v2-on .v2-pr-head {
+    animation: v2-blink 0.9s steps(1) infinite;
+  }
+}
+.v2-pr-follow {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 62ch;
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  color: var(--v2-ink-2);
+}
+.v2-pr-loop {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  overflow: visible;
+}
+.v2-pr-loop circle {
+  fill: none;
+  stroke: var(--v2-ink);
+  stroke-width: 3;
+  stroke-dasharray: 78 22;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.v2-pr-loop path {
+  fill: none;
+  stroke: var(--v2-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .v2-pr-loop {
+    animation: v2-spin 6s linear infinite;
+  }
+}
+@media (max-width: 900px) {
+  .v2-pr-quote {
+    font-size: clamp(1.9rem, 8.6vw, 3rem);
+  }
+  .v2-pr-loop {
+    width: 34px;
+    height: 34px;
+  }
+}

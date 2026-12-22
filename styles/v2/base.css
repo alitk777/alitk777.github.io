@@ -1,0 +1,332 @@
+/* v2 base: scoped resets and the shared typographic voice (stage kicker + width-squeezed headline). */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--v2-bg);
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(16, 20, 12, 0.16) transparent;
+}
+html.v2-scrolling {
+  scrollbar-color: rgba(16, 20, 12, 0.42) transparent;
+}
+@supports not (scrollbar-color: auto) {
+  html::-webkit-scrollbar {
+    width: 6px;
+  }
+  html::-webkit-scrollbar-thumb {
+    background: rgba(16, 20, 12, 0.18);
+    border-radius: 6px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.v2-on) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.v2-body {
+  margin: 0;
+  background: var(--v2-bg);
+  color: var(--v2-ink);
+  font-family: var(--v2-fb);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+.v2-body ::selection {
+  background: var(--v2-acid);
+  color: var(--v2-on-acid);
+}
+.v2-body :where(h1, h2, h3, p, ol, ul, dl, dd, figure, blockquote) {
+  margin: 0;
+}
+.v2-body :where(ol, ul) {
+  padding: 0;
+  list-style: none;
+}
+.v2-body :where(a) {
+  color: inherit;
+}
+.v2-body :where(button) {
+  font: inherit;
+  color: inherit;
+}
+.v2-body :where(img) {
+  display: block;
+  max-width: 100%;
+}
+.v2-body :focus-visible {
+  outline: 2px solid var(--v2-ink);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.v2-sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.v2-skip {
+  position: fixed;
+  left: 16px;
+  top: -60px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--v2-ink);
+  color: var(--v2-acid);
+  font: 600 14px/1 var(--v2-fm);
+  text-decoration: none;
+  transition: top 0.2s var(--v2-ease);
+}
+.v2-skip:focus-visible {
+  top: 16px;
+}
+
+/* the build grid: one static ambient layer for the whole page (no motion: it sits behind text) */
+.v2-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(16, 20, 12, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 20, 12, 0.045) 1px, transparent 1px);
+  background-size: 88px 88px;
+  mask-image: radial-gradient(120% 90% at 50% 40%, #000 30%, transparent 85%);
+}
+.v2-grid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(55% 45% at 88% 4%, rgba(198, 255, 58, 0.22), transparent 70%),
+    radial-gradient(45% 40% at 0% 100%, rgba(25, 182, 230, 0.1), transparent 70%);
+}
+
+.v2-main {
+  position: relative;
+  z-index: 1;
+  overflow-x: clip;
+}
+
+/* chapters (static: they flow; cinematic: each one is pinned to exactly one screen) */
+.v2-ch {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(84px, 12vh, 132px) var(--v2-pad) clamp(84px, 11vh, 120px);
+}
+html.v2-on .v2-ch.v2-pin {
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
+  padding-top: clamp(72px, 10vh, 108px);
+  padding-bottom: clamp(64px, 9vh, 92px);
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.v2-in {
+  position: relative;
+  width: 100%;
+  max-width: var(--v2-max);
+  margin: 0 auto;
+  min-width: 0;
+}
+
+/* idle motion only runs where the visitor is */
+html.v2-on .v2-ch:not(.v2-live) :is(.v2-a, .v2-run-path),
+html.v2-on .v2-ch:not(.v2-live) .v2-a::before,
+html.v2-on .v2-ch:not(.v2-live) .v2-a::after {
+  animation-play-state: paused;
+}
+
+/* shared voice: [NN] stage kicker + width-squeezed display headline */
+.v2-kick {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 12px/1.2 var(--v2-fm);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--v2-ink-3);
+}
+.v2-kick b {
+  font-weight: 600;
+  color: var(--v2-ink);
+}
+.v2-kick::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background: var(--v2-c, var(--v2-acid));
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--v2-line-2);
+}
+
+.v2-h2 {
+  --w: 74;
+  --g: 780;
+  margin-top: 16px;
+  font-family: var(--v2-fd);
+  font-size: clamp(2rem, 5vw, 4.9rem);
+  font-weight: 780;
+  line-height: 0.95;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+  font-variation-settings: "wdth" var(--w), "wght" var(--g);
+}
+.v2-h2 .v2-w {
+  display: inline-block;
+  font-variation-settings: "wdth" var(--w), "wght" var(--g);
+}
+/* the highlighter: the acid primary as a marker stroke behind a word (never a line across text) */
+.v2-hl {
+  position: relative;
+  z-index: 0;
+  white-space: nowrap;
+}
+.v2-hl::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -0.06em;
+  right: -0.06em;
+  bottom: 0.04em;
+  height: 0.42em;
+  background: var(--v2-c, var(--v2-acid));
+  border-radius: 0.08em;
+  transform-origin: left center;
+  transform: scaleX(var(--hl, 1));
+}
+.v2-lead {
+  margin-top: 18px;
+  max-width: 52ch;
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  color: var(--v2-ink-2);
+}
+.v2-mono {
+  font-family: var(--v2-fm);
+}
+.v2-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border: 1px solid var(--v2-line-2);
+  border-radius: 999px;
+  background: var(--v2-card);
+  font: 500 12px/1.2 var(--v2-fm);
+  color: var(--v2-ink-2);
+  white-space: nowrap;
+}
+.v2-chip::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--v2-c, var(--v2-acid));
+  box-shadow: 0 0 0 1px var(--v2-line-2);
+}
+.v2-card {
+  background: var(--v2-card);
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-r-lg);
+  box-shadow: var(--v2-shadow);
+}
+
+/* runners: idle light on any path with pathLength=100 (CSS owns dashoffset, GSAP only owns autoAlpha) */
+.v2-run-path {
+  fill: none;
+  stroke: var(--v2-c, var(--v2-acid));
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 4 96;
+  stroke-dashoffset: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .v2-run-path {
+    animation: v2-run 3.2s linear infinite;
+  }
+}
+@keyframes v2-run {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes v2-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes v2-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes v2-breathe {
+  50% {
+    scale: 1.05;
+  }
+}
+@keyframes v2-bob {
+  50% {
+    translate: 0 -6px;
+  }
+}
+@keyframes v2-pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--v2-acid-glow);
+  }
+  100% {
+    box-shadow: 0 0 0 12px rgba(198, 255, 58, 0);
+  }
+}
+@keyframes v2-ping {
+  0% {
+    opacity: 0.7;
+    scale: 0.6;
+  }
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/* reduced motion: every idle loop stops, the static final state stays */
+@media (prefers-reduced-motion: reduce) {
+  .v2-body *,
+  .v2-body *::before,
+  .v2-body *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

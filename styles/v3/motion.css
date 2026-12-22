@@ -1,0 +1,94 @@
+/* Motion gates. Without .v3-on the page is the readable final state. */
+
+html.v3-js .v3-iris { display: block; }
+
+html.v3-on .v3-iris {
+  animation: v3-iris 1.85s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+html.v3-on .v3-iris-ring {
+  animation: v3-ring 1.9s var(--v3-ease) forwards;
+}
+html.v3-on .v3-iris-mark {
+  animation: v3-mark 1.5s ease forwards;
+}
+html.v3-on .v3-letterbox i {
+  animation: v3-bars 1.5s var(--v3-ease) both;
+}
+html.v3-on .v3-glow { opacity: 0.9; }
+
+@keyframes v3-iris {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes v3-ring {
+  0% { opacity: 0; scale: 0.72; }
+  20% { opacity: 1; }
+  100% { opacity: 0; scale: 1.55; }
+}
+@keyframes v3-mark {
+  0% { opacity: 0; }
+  22% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes v3-bars {
+  from { scale: 1 0; }
+  to { scale: 1 1; }
+}
+
+html.v3-on .v3-cue b {
+  animation: v3-cue 1.8s ease-in-out infinite;
+}
+@keyframes v3-cue {
+  50% { translate: 0 6px; }
+}
+
+/* The line lights in order, then ungilds when the scroll returns. Always readable. */
+html.v3-on .v3-word {
+  --u: clamp(0, (var(--p, 1) * (var(--n, 12) + 0.35) - var(--i, 0)) * 1.15, 1);
+  opacity: calc(0.7 + var(--u) * 0.3);
+  translate: 0 calc((1 - var(--u)) * 0.14em);
+}
+html.v3-on .v3-line-follow {
+  --u: clamp(0, (var(--p, 1) - 0.55) / 0.45, 1);
+  opacity: calc(0.55 + var(--u) * 0.45);
+  translate: 0 calc((1 - var(--u)) * 10px);
+}
+
+/* Architecture rings turn in opposite directions for the whole visit, and unwind on the way up. */
+html.v3-on .v3-ring-1 { rotate: calc(var(--p, 0) * 48deg); }
+html.v3-on .v3-ring-2 { rotate: calc(var(--p, 0) * -78deg); }
+html.v3-on .v3-ring-3 { rotate: calc(var(--p, 0) * 120deg); }
+html.v3-on .v3-ring-4 { rotate: calc(var(--p, 0) * -36deg); }
+html.v3-on .v3-lens-cross { rotate: calc(var(--p, 0) * -24deg); }
+html.v3-on .v3-layers li {
+  --u: clamp(0, (var(--p, 1) * (var(--n, 4) + 0.3) - var(--i, 0)) * 1.15, 1);
+  opacity: calc(0.78 + var(--u) * 0.22);
+  translate: 0 calc((1 - var(--u)) * 8px);
+}
+
+html.v3-on .v3-params li {
+  --u: clamp(0, (var(--p, 1) * (var(--n, 6) + 0.4) - var(--i, 0)) * 1.1, 1);
+  opacity: calc(0.72 + var(--u) * 0.28);
+  translate: calc((1 - var(--u)) * 14px) 0;
+}
+html.v3-on .v3-spine i { transform: scaleY(var(--p, 0)); }
+
+html.v3-on .v3-kit {
+  background-image: radial-gradient(
+    880px 380px at calc(var(--p, 0) * 100%) 12%,
+    rgba(231, 201, 138, 0.09),
+    transparent 62%
+  );
+}
+
+@media (min-width: 900px) {
+  html.v3-on .v3-stop {
+    opacity: calc(0.46 + var(--u, 1) * 0.54);
+    transform: translateY(calc((1 - var(--u, 1)) * 16px)) scale(calc(0.96 + var(--u, 1) * 0.04));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v3-iris { display: none !important; }
+  .v3-cue b { animation: none !important; }
+}

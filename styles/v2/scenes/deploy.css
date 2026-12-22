@@ -1,0 +1,299 @@
+/* 10 · deploy: the kernel comes back full size and buds the interests; a terminal reports the build as
+   deployed and the call to action sits under it. Static page: every bud is already in its spot.
+   Cinematic: the motion layer moves each .v2-dep-bud out from the kernel centre (transform on the li) and
+   types #v2DepTerm line by line. Also owns the footer. */
+.v2-dep-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: center;
+}
+.v2-dep-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+/* terminal */
+.v2-dep-term {
+  width: min(100%, 440px);
+  margin-bottom: clamp(18px, 3.2vh, 32px);
+  padding: 12px 16px 14px;
+  border-radius: var(--v2-r);
+  background: var(--v2-carbon);
+  color: var(--v2-carbon-ink-2);
+  font-size: 12.5px;
+  line-height: 1.75;
+  box-shadow: 0 24px 50px -32px rgba(16, 20, 12, 0.7);
+}
+.v2-dep-cmd {
+  color: var(--v2-carbon-ink);
+}
+.v2-dep-cmd > span {
+  margin-right: 6px;
+  color: var(--v2-acid);
+}
+.v2-dep-ok {
+  color: var(--v2-carbon-ink-2);
+}
+.v2-dep-ok::first-letter {
+  color: var(--v2-acid);
+}
+.v2-dep-live {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+  color: var(--v2-acid);
+}
+.v2-dep-live i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--v2-acid);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .v2-dep-live i {
+    animation: v2-pulse 1.6s ease-out infinite;
+  }
+}
+.v2-dep-lead {
+  max-width: 46ch;
+}
+
+/* call to action */
+.v2-dep-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: clamp(20px, 3.6vh, 34px);
+}
+.v2-dep-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--v2-line-3);
+  background: var(--v2-card);
+  font: 600 14px/1.2 var(--v2-fb);
+  color: var(--v2-ink);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s var(--v2-ease), box-shadow 0.2s;
+}
+.v2-dep-btn span {
+  font: 500 12.5px/1.2 var(--v2-fm);
+  color: var(--v2-ink-3);
+}
+.v2-dep-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--v2-shadow);
+}
+.v2-dep-btn.is-main {
+  border-color: var(--v2-ink);
+  background: var(--v2-ink);
+  color: var(--v2-acid);
+}
+.v2-dep-btn.is-main span {
+  color: var(--v2-carbon-ink-2);
+}
+.v2-dep-btn.is-main:first-child {
+  background: var(--v2-acid);
+  border-color: var(--v2-acid-2);
+  color: var(--v2-on-acid);
+  box-shadow: 0 10px 30px -12px var(--v2-acid-glow);
+}
+.v2-dep-btn.is-main:first-child span {
+  color: var(--v2-ink-2);
+}
+
+/* the cell: the kernel in the middle, interests budded around it */
+.v2-dep-cell {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 62vh, 560px);
+  aspect-ratio: 1;
+}
+.v2-dep-cell::before {
+  content: "";
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  border: 1.5px dashed var(--v2-line-2);
+}
+.v2-dep-cell::after {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  border: 1px solid var(--v2-line);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .v2-dep-cell::before {
+    animation: v2-spin 60s linear infinite;
+  }
+}
+.v2-dep-k {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  width: 44%;
+  height: 44%;
+  translate: -50% -50%;
+  filter: drop-shadow(0 26px 40px rgba(120, 180, 0, 0.35));
+}
+.v2-dep-buds {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+.v2-dep-bud {
+  position: absolute;
+  translate: -50% -50%;
+}
+/* the spots on the left and right rims (see SPOTS in V2Deploy) hang inward so a bud never leaves the cell */
+.v2-dep-bud:nth-child(8n + 3),
+.v2-dep-bud:nth-child(8n + 4) {
+  translate: -86% -50%;
+}
+.v2-dep-bud:nth-child(8n + 7),
+.v2-dep-bud:nth-child(8n + 8) {
+  translate: -14% -50%;
+}
+.v2-dep-bud > span {
+  display: inline-block;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--v2-line-2);
+  background: var(--v2-card);
+  box-shadow: var(--v2-shadow);
+  font: 500 13px/1.2 var(--v2-fb);
+  color: var(--v2-ink);
+  white-space: nowrap;
+}
+.v2-dep-bud > span::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+  vertical-align: 0.08em;
+  border-radius: 50%;
+  background: var(--v2-acid);
+  box-shadow: 0 0 0 1px rgba(16, 20, 12, 0.25);
+}
+.v2-dep-bud:nth-child(4n + 2) > span::before {
+  background: var(--v2-cyan);
+}
+.v2-dep-bud:nth-child(4n + 3) > span::before {
+  background: var(--v2-pink);
+}
+.v2-dep-bud:nth-child(4n + 4) > span::before {
+  background: var(--v2-amber);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .v2-dep-bud > span {
+    animation: v2-bob 4.2s ease-in-out infinite;
+    animation-delay: var(--d, 0s);
+  }
+}
+html.v2-on .v2-dep-bud {
+  will-change: transform;
+}
+
+/* ---------- footer ---------- */
+.v2-foot {
+  position: relative;
+  z-index: 1;
+  padding: 34px var(--v2-pad) 40px;
+  border-top: 1px solid var(--v2-line-2);
+  background: var(--v2-bg-2);
+}
+.v2-foot-in {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.v2-foot-nav ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+.v2-foot-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--v2-line);
+  background: var(--v2-card);
+  font-size: 13.5px;
+  text-decoration: none;
+  color: var(--v2-ink-2);
+  transition: border-color 0.2s, color 0.2s;
+}
+.v2-foot-nav a b {
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: var(--v2-card-3);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--v2-ink);
+}
+.v2-foot-nav a:hover {
+  border-color: var(--v2-ink);
+  color: var(--v2-ink);
+}
+.v2-foot-nav a:hover b {
+  background: var(--v2-acid);
+}
+.v2-foot-meta {
+  font-size: 12px;
+  color: var(--v2-ink-3);
+}
+.v2-foot-meta a {
+  color: var(--v2-ink);
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .v2-dep-in {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .v2-dep-cell {
+    order: -1;
+    width: min(100%, 44vh, 380px);
+  }
+  .v2-dep-k {
+    width: 34%;
+    height: 34%;
+  }
+  .v2-dep-term {
+    font-size: 11.5px;
+    padding: 10px 12px;
+  }
+  .v2-dep-bud > span {
+    padding: 5px 9px;
+    font-size: 11.5px;
+  }
+  .v2-dep-bud > span::before {
+    width: 6px;
+    height: 6px;
+    margin-right: 5px;
+  }
+  .v2-dep-btn {
+    min-height: 40px;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  html.v2-on .v2-dep-term .v2-dep-ok,
+  html.v2-on .v2-dep-lead {
+    display: none;
+  }
+}

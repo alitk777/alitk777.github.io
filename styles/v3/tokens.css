@@ -1,0 +1,29 @@
+/* v3 "Prime": a night cinema. Ivory type, one tungsten gold, a cool iris for depth. */
+:root {
+  --v3-bg: #08090d;
+  --v3-bg-2: #10131a;
+  --v3-ink: #f6f1e7;
+  --v3-ink-2: #d5cec2;
+  --v3-ink-3: #a8a193;
+  --v3-line: rgba(246, 241, 231, 0.14);
+  --v3-line-2: rgba(246, 241, 231, 0.28);
+  --v3-gold: #e7c98a;
+  --v3-iris: #a9c4ff;
+  --v3-ember: #e7a488;
+  --v3-sage: #c3d4bf;
+  --v3-box: 22px;
+  --v3-pad: clamp(20px, 4.6vw, 76px);
+  --v3-max: 1120px;
+  --v3-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --v3-fd: var(--v3-f-display), "Fraunces", "Iowan Old Style", Palatino, serif;
+  --v3-fb: var(--v3-f-body), Outfit, system-ui, sans-serif;
+  --v3-fm: var(--v3-f-mono), "Geist Mono", ui-monospace, monospace;
+  --v3-vel: 0;
+  --v3-depth: 0;
+  --v3-c: var(--v3-gold);
+}
+
+.v3-c-core { --v3-c: var(--v3-gold); }
+.v3-c-ui { --v3-c: var(--v3-iris); }
+.v3-c-svc { --v3-c: var(--v3-ember); }
+.v3-c-data { --v3-c: var(--v3-sage); }

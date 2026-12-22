@@ -11,7 +11,7 @@ export function finale(_ctx: Ctx): Scene {
   const nodes = qa<SVGGElement>(".cv-orb-node", orb);
   const orbits = qa(".cv-orb-orbit, .cv-run.ring", orb);
   const text = sec.querySelector(".cv-fin-text")!;
-  const rest = qa(".cv-fin-links, .cv-fin-act", text);
+  const rest = qa(".cv-fin-links, .cv-fin-act, .cv-fin-vers", text);
 
   const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: "top 80%", end: "center center", scrub: 1 } });
   tl.fromTo(core, { scale: 0.15, autoAlpha: 0, svgOrigin: "300 300" }, { scale: 1, autoAlpha: 1, duration: 0.5, ease: "back.out(1.6)" }, 0)
